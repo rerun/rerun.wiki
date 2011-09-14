@@ -17,7 +17,7 @@ Here are some virtues `rerun` aims to achieve:
 * Stupid simple. The `rerun` implementation is one executable script.
 * Establish common invocation and option passing. Puts a standard calling syntax on your scripts.
 * Modularity: Scripts are organized into rerun modules.
-* For mature orgs that have political restrictions. Some teams can't foist ruby or python writing skills.
-* Might be easier to pass traditional scripts from the apps side of the house to the ops side
-* Simple convention. Scripts (and optional metadata) are organized into simple layout.
-* Includes a tools to help create modules. The included "stubbs" modules will help you keep to rerun conventions.
+* For mature orgs that have political restrictions. Some teams can't foist ruby or python writing skills on other teams.
+* Might be a path of least resistance for devs to hand over traditional scripts to the ops side of the house.
+* Simple convention. Scripts (and optional metadata) are organized into simple directory layout.
+* Includes a tool to help create modules. The included "stubbs" modules will help you maintain rerun conventions.
