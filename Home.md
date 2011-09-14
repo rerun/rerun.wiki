@@ -12,6 +12,6 @@ Welcome to the rerun wiki!
 
 ## About
 
-If you wonder why somebody would introduce rerun see: [[Why rerun?]].
+If you wonder why somebody would come up with this project, see: [[Why rerun?]].
 
 This project is absolutely free open source software (refer to the [[License]]). 
