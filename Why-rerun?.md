@@ -4,7 +4,7 @@ cover the bases?
 The answer to that question is "Yes" so why introduce a tool like rerun?
 
 During my travels in large mature enterprise organizations I see
-a not so uncommon need to enhance traditional shell scripting 
+a not-so-uncommon need to enhance traditional shell scripting 
 approaches that facilitate handoffs between teams.
 
 Rerun is aimed more at organizational issues and not technical ones.
@@ -23,6 +23,6 @@ Here are some virtues `rerun` aims to achieve:
 * Includes a tool to help create modules. The included "stubbs" modules will help you maintain rerun conventions.
 * No root user. Rerun does not assume you are running as root (and I would discourage it if sudo can be used).
 
-Why the name rerun?
+## Why the name?
 
 Who doesn't want to mine [TV culture](http://en.wikipedia.org/wiki/What's_Happening!!) for a suitable campy short name for their open source project?
