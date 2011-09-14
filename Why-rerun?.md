@@ -25,4 +25,4 @@ Here are some virtues `rerun` aims to achieve:
 
 ## Why the name?
 
-Who doesn't want to mine [TV culture](http://en.wikipedia.org/wiki/What's_Happening!!) for a suitable campy short name for their open source project?
+Who doesn't find inspiration mining [TV culture](http://en.wikipedia.org/wiki/What's_Happening!!) for a suitable campy short name for their open source project?
