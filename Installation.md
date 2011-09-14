@@ -1,6 +1,8 @@
-System Requirements: 
+## System Requirements
 
 * Bash shell and a unix system environment. 
+
+## Installation
 
 No packaging exists for rerun.  For now, simply "git clone" it.
 
@@ -18,11 +20,18 @@ The [stubbs](https://github.com/dtolabs/rerun/tree/master/modules/stubbs)
 module is included and you'll find it useful to create your own modules.
 See [README.md](/dtolabs/rerun) for general usage information.
 
-*Environment*
+If you care about packaging, feel free to contribute your ideas.
+
+## Environment
 
 Rerun checks for an environment variable called `$RERUN_MODULES`
 that specifies a directory of rerun modules.
 If `$RERUN_MODULES` is not set, rerun checks the current working directory for a 
 subdirectory called "modules".
 
-If you care about packaging, feel free to contribute your ideas.
+## Bash completion
+
+Rerun's listing feature is available through Bash command completion.
+To enable it, update your `.bash_profile` with a line like so:
+
+    [ -r /path/to/rerun/bash_completion ] && { . /path/to/rerun/bash_completion ; }
