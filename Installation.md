@@ -10,7 +10,7 @@ No packaging exists for rerun.  For now, simply "git clone" it.
     git clone git://github.com/dtolabs/rerun.git
     cd rerun
 
-After it is downloaded, invoke the rerun executable to see a module list.
+After it is downloaded, invoke the `rerun` executable to see a module list.
 
     $ ./rerun 
     [modules]
@@ -18,7 +18,7 @@ After it is downloaded, invoke the rerun executable to see a module list.
 
 Successful installation results in a module listing (stubbs module is included by default).
 
-If you care about packaging, feel free to contribute your ideas.
+If you care about system packaging (e.g. RPM, DEB), feel free to contribute your ideas.
 
 ## Environment
 
