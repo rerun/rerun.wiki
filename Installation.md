@@ -12,7 +12,7 @@ After it is downloaded, invoke the rerun executable to see a module list.
       stubbs: "Simple rerun module builder"
 
 The [stubbs](https://github.com/dtolabs/rerun/tree/master/modules/stubbs)
-module is included and you'll find it useful to create your modules.
+module is included and you'll find it useful to create your own modules.
 See [README.md](/dtolabs/rerun) for general usage information.
 
 If you care about packaging, feel free to contribute your ideas.
