@@ -18,6 +18,8 @@ The [stubbs](https://github.com/dtolabs/rerun/tree/master/modules/stubbs)
 module is included and you'll find it useful to create your own modules.
 See [README.md](/dtolabs/rerun) for general usage information.
 
+*Environment*
+
 Rerun checks for an environment variable called `$RERUN_MODULES`
 that specifies a directory of rerun modules.
 If `$RERUN_MODULES` is not set, rerun checks the current working directory for a 
