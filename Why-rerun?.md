@@ -22,6 +22,7 @@ Here are some virtues `rerun` aims to achieve:
 * Simple convention. Scripts (and optional metadata) are organized into simple directory layout.
 * Includes a tool to help create modules. The included "stubbs" modules will help you maintain rerun conventions.
 * No root user. Rerun does not assume you are running as root (and I would discourage it if sudo can be used).
+* Nice operating environment. Rerun bash command completion makes it easy to list and use rerun commands.
 
 ## Why the name?
 
