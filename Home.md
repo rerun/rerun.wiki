@@ -7,3 +7,5 @@ See the [home page](/dtolabs/rerun) for usage information and [[Installation]] o
 To make rerun modules see [stubbs](/dtolabs/rerun/tree/master/modules/stubbs).
 
 If you wonder why somebody would introduce rerun see: [[Why rerun?]].
+
+This project is absolutely free open source software (refer to the [[License]]). 
