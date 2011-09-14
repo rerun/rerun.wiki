@@ -6,9 +6,11 @@ Welcome to the rerun wiki!
 
 ## Getting started
 
-See the [home page](/dtolabs/rerun) for usage information and [[Installation]] on obtaining rerun.
+1. See [[Installation]] on obtaining rerun.
+2. The project [home page](/dtolabs/rerun) provides usage information.
+3. To make rerun modules see [stubbs](/dtolabs/rerun/tree/master/modules/stubbs).
 
-To make rerun modules see [stubbs](/dtolabs/rerun/tree/master/modules/stubbs).
+## About
 
 If you wonder why somebody would introduce rerun see: [[Why rerun?]].
 
