@@ -1,5 +1,8 @@
-No packaging exists for rerun. 
-For now, simply "git clone" it.
+System Requirements: 
+
+* Bash shell and a unix system environment. 
+
+No packaging exists for rerun.  For now, simply "git clone" it.
 
     cd /tmp
     git clone git://github.com/dtolabs/rerun.git
