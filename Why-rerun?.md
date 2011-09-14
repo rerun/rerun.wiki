@@ -21,3 +21,4 @@ Here are some virtues `rerun` aims to achieve:
 * Might be a path of least resistance for devs to hand over traditional scripts to the ops side of the house.
 * Simple convention. Scripts (and optional metadata) are organized into simple directory layout.
 * Includes a tool to help create modules. The included "stubbs" modules will help you maintain rerun conventions.
+* No root user. Rerun does not assume you are running as root (and I would discourage it if sudo can be used).
