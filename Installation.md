@@ -24,6 +24,12 @@ If you care about packaging, feel free to contribute your ideas.
 
 ## Environment
 
+`PATH`
+
+Add the path to your `rerun` executable to your $PATH.
+
+`RERUN_MODULES`
+
 Rerun checks for an environment variable called `$RERUN_MODULES`
 that specifies a directory of rerun modules.
 If `$RERUN_MODULES` is not set, rerun checks the current working directory for a 
