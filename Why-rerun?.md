@@ -1,7 +1,7 @@
 Don't tools like chef and puppet for configuration management or
 mcollective, fabric and func for distributed execution already
 cover the bases? 
-The answer to that question is "Yes" so why introduce a tool like rerun?
+The answer to that question is "Yes". So why introduce a tool like rerun?
 
 During my travels in large mature enterprise organizations I see
 a not-so-uncommon need to enhance traditional shell scripting 
