@@ -27,3 +27,7 @@ Here are some virtues `rerun` aims to achieve:
 ## Why the name?
 
 Who doesn't find inspiration mining [TV culture](http://en.wikipedia.org/wiki/What's_Happening!!) for a suitable campy yet short name for their open source project?
+
+## Next steps
+
+[[Installation]]
