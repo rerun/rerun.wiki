@@ -22,7 +22,7 @@ If you care about system packaging (e.g. RPM, DEB), feel free to contribute your
 
 ## Environment
 
-Update your Bash profile (e.g., .bash_profile, .bashrc) to define the following environment variables.
+Update your Bash profile (e.g., .bash_profile, .bashrc) to set the following environment variables.
 
 `PATH`
 
