@@ -1,6 +1,6 @@
 Don't tools like chef and puppet for configuration management or
 mcollective, fabric and func for distributed execution already
-cover the bases? 
+cover the bases when it comes to management procedure? 
 The answer to that question is "Yes". So why introduce a tool like rerun?
 
 During my travels in large mature enterprise organizations I see
