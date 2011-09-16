@@ -4,6 +4,8 @@ Welcome to the rerun wiki!
 
 ![rerun dance](https://riverdalesecondgrade.wikispaces.com/file/view/rerun-dance-o.gif/247773623/rerun-dance-o.gif)
 
+[twitter @OpsRerun](https://twitter.com/#!/opsrerun)
+
 ## Getting started
 
 1. See [[Installation]] on obtaining rerun.
