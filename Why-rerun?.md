@@ -24,6 +24,8 @@ Here are some virtues `rerun` aims to achieve:
 * No root user. Rerun does not assume you are running as root (and I would discourage it if sudo can be used).
 * Nice operating environment. Rerun bash command completion makes it easy to list and use rerun commands.
 
+If this effort strikes your fancy consider a [[Contribution]].
+
 ## Why the name?
 
 Who doesn't find inspiration mining [TV culture](http://en.wikipedia.org/wiki/What's_Happening!!) for a suitable campy yet short name for their open source project?
