@@ -12,7 +12,7 @@ You might find rerun useful for groups that have scripting skills
 but are unable to adopt a more sophisticated (and probably superior) 
 alternative.
 
-Here are some virtues `rerun` aims to achieve:
+Here are virtues `rerun` aims for:
 
 * Stupid simple. The `rerun` implementation is one executable script.
 * Establish common invocation and option passing. Put a standard calling syntax on your scripts.
