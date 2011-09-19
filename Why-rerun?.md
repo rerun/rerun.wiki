@@ -3,7 +3,7 @@ mcollective, fabric and func for distributed execution already
 cover the bases when it comes to management procedure? 
 The answer to that question is "Yes". So why introduce a tool like rerun?
 
-During my travels in large mature enterprise organizations I see
+During my travels through large mature enterprise organizations I see
 a not-so-uncommon need to enhance traditional shell scripting 
 approaches that facilitate handoffs between teams.
 
