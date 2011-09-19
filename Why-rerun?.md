@@ -5,7 +5,7 @@ The answer to that question is "Yes". So why introduce a tool like rerun?
 
 During my travels through large mature enterprise organizations I see
 a not-so-uncommon need to enhance traditional shell scripting 
-approaches that facilitate handoffs between teams.
+approaches and facilitate handoffs between teams.
 
 Rerun is aimed more at organizational issues and not technical ones.
 You might find rerun useful for groups that have scripting skills
