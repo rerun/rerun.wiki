@@ -35,6 +35,14 @@ that specifies a directory of rerun modules.
 If `$RERUN_MODULES` is not set, rerun checks the current working directory for a 
 subdirectory called "modules".
 
+`RERUN_LOGS`
+
+Path to directory where rerun will write log files
+
+`RERUN_COLOR`
+
+Set 'true' if you want ANSI text effects
+
 ## Bash completion
 
 Rerun's listing feature is available through Bash command completion.
