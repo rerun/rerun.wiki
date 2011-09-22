@@ -6,6 +6,6 @@ Do you feel the allure of unix style shell scripting? If you answered "yes", the
 * modules
 * test driven development
 * KISS
-* good natured tolerance of name calling (ok maybe not that one)
+* good natured tolerance to public ridicule (ok maybe not that one)
 
 And when all else fails see: [[Why-rerun?]].
