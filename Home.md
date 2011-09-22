@@ -19,3 +19,8 @@ Note: rerun is not 1.0 yet. We may break some stuff and some things may be less 
 If you wonder why somebody would come up with this project, see: [[Why rerun?]].
 
 This project is absolutely free open source software (refer to the [[License]]). 
+
+## Discussion
+
+[Mailing List](https://groups.google.com/group/rerun-discuss) (https://groups.google.com/group/rerun-discuss)   
+[Twitter](https://twitter.com/#!/opsrerun) (https://twitter.com/#!/opsrerun)
