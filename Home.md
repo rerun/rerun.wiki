@@ -8,7 +8,7 @@
 
 1. See [[Installation]] on obtaining rerun.
 2. The project [README.md](/dtolabs/rerun/blob/master/README.md) provides usage information.
-3. To make your own modules see [stubbs](/dtolabs/rerun/tree/master/modules/stubbs).
+3. Make rerun modules with [stubbs](/dtolabs/rerun/tree/master/modules/stubbs).
 4. Contribute to rerun [[Development]]
 
 Note: rerun is not 1.0 yet. We may break some stuff and some things may be less than perfect. However generally rerun works, we’re just setting your expectations a bit lower so you don’t flame us. Thanks!
