@@ -58,7 +58,7 @@ To enable it, update your `.bash_profile` with a line like so:
 
 ## Next steps
 
-See [README.md](/dtolabs/rerun) for general usage information.
+See [README.md](/dtolabs/rerun/blob/master/README.md) for general usage information.
 
 The [stubbs](https://github.com/dtolabs/rerun/tree/master/modules/stubbs)
 module is included and you'll find it useful to create your own modules.
