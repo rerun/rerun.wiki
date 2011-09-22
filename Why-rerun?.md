@@ -12,7 +12,7 @@ You might find rerun useful for groups that have scripting skills
 but are unable to adopt a more sophisticated (and probably superior) 
 alternative.
 
-Virtues `rerun` aims for:
+Virtues `rerun` strives for:
 
 * Stupid simple. The `rerun` implementation is one executable script.
 * Establish common invocation and option passing. Put a standard calling syntax on your scripts.
