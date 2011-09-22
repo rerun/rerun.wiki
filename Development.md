@@ -1,5 +1,5 @@
 * Status: In development. Use at your own risk!
-* Roadmap: Let me know what you're thinking.
+* Roadmap: Let me know what you're thinking (especially with code).
 
 Do you feel the allure of unix style shell scripting? If you answered "yes", then this might be the project for you. Other concerns that might come up:
 
