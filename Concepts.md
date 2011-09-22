@@ -1,4 +1,4 @@
-Concepts worth noting:
+Rerun concepts worth noting:
 
 * Modules: Construct containing an organized set of named commands and corresponding scripts.
 * Archives: A packaged executable collection of modules and rerun.
