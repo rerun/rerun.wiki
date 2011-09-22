@@ -1,2 +1,8 @@
 * Status: In development. Use at your own risk!
 * Roadmap: Let me know what you're thinking.
+
+Do you feel the allure of unix style shell scripting? If you answered "yes", then this might be the project for you. Other concerns that might come up:
+
+* test driven development
+* KISS
+* good natured tolerance of name calling (ok maybe not that one)
