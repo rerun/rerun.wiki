@@ -11,6 +11,9 @@
 3. To make your own modules see [stubbs](/dtolabs/rerun/tree/master/modules/stubbs).
 4. Contribute to rerun [[Development]]
 
+Note rerun is not 1.0 yet. We may break some stuff and some things may be less than perfect. However generally rerun works, we’re just setting your expectations a bit lower so you don’t flame us. Thanks!
+
+
 ## About
 
 If you wonder why somebody would come up with this project, see: [[Why rerun?]].
