@@ -64,6 +64,13 @@ Path to directory where rerun will write log files
 
 Set 'true' if you want ANSI text effects
 
+*Single user setup*
+
+A single user setup makes sense when rerun commands are all
+executed by that user. This might be a human's unix account
+or it could be a "role" account used for administration tasks
+(eg. deployment procedures).
+
 Example: Single user rerun setup.
 
     export PATH=$PATH:$HOME/.rerun
@@ -71,10 +78,17 @@ Example: Single user rerun setup.
     export RERUN_LOGS=$HOME/.rerun/logs
     [ -t 0 ] && export RERUN_COLOR=true
 
-A single user setup makes sense when rerun commands are all
-executed by that user. This might be a human's unix account
-or it could be a "role" account used for administration tasks
-(eg. deployment procedures).
+
+*System wide setup*
+
+System wide setup can make sense if rerun is used to
+manage any system task. 
+
+If you're sharing a system wide rerun install with
+other users, be sure they have write access to the `RERUN_LOGS`
+directory (e.g., perhaps through group membership).
+Also, take care to define policy around who can execute
+rerun and what modules they are allowed to see.
 
 Example: System wide rerun setup.
 
@@ -83,9 +97,6 @@ Example: System wide rerun setup.
     export RERUN_LOGS=/var/rerun/logs
     export RERUN_COLOR=false
 
-If you're sharing a system wide rerun install, be sure
-all interested users have write access to the `RERUN_LOGS`
-directory (e.g., perhaps through group membership).
 
 ## Bash completion
 
