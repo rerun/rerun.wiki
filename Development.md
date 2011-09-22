@@ -4,6 +4,7 @@
 
 Do you feel the allure of unix style shell scripting? If you answered "yes", then this might be the project for you. Other concerns that might come up:
 
+* Bash
 * modules
 * test driven development
 * KISS
