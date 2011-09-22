@@ -66,7 +66,7 @@ Set 'true' if you want ANSI text effects
 
 Example: 
 
-    export PATH=$PATH:$HOME/.rerun/rerun
+    export PATH=$PATH:$HOME/.rerun
     export RERUN_MODULES=$HOME/.rerun/modules
     export RERUN_LOGS=$HOME/.rerun/logs
     [ -t 0 ] && export RERUN_COLOR=true
