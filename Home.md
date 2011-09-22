@@ -9,6 +9,7 @@
 1. See [[Installation]] on obtaining rerun.
 2. The project [home page](/dtolabs/rerun) provides usage information.
 3. To make your own modules see [stubbs](/dtolabs/rerun/tree/master/modules/stubbs).
+4. Contribute to rerun [[Development]]
 
 ## About
 
