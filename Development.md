@@ -9,3 +9,5 @@ Do you feel the allure of unix style shell scripting? If you answered "yes", the
 * good natured tolerance to public ridicule (ok maybe not that one)
 
 And when all else fails see: [[Why-rerun?]].
+
+When you're ready, send a pull request!
