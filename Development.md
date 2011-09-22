@@ -3,6 +3,7 @@
 
 Do you feel the allure of unix style shell scripting? If you answered "yes", then this might be the project for you. Other concerns that might come up:
 
+* modules
 * test driven development
 * KISS
 * good natured tolerance of name calling (ok maybe not that one)
