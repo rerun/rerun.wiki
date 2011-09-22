@@ -71,6 +71,11 @@ Example: Single user rerun setup.
     export RERUN_LOGS=$HOME/.rerun/logs
     [ -t 0 ] && export RERUN_COLOR=true
 
+A single user setup makes sense when rerun commands are all
+executed by that user. This might be a human's unix account
+or it could be a "role" account used for administration tasks
+(eg. deployment procedures).
+
 Example: System wide rerun setup.
 
     # Copy rerun to /usr/bin/rerun
