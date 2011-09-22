@@ -78,6 +78,10 @@ Example: System wide rerun setup.
     export RERUN_LOGS=/var/rerun/logs
     export RERUN_COLOR=false
 
+If you're sharing a system wide rerun install, be sure
+all interested users have write access to the `RERUN_LOGS`
+directory (e.g., perhaps through group membership).
+
 ## Bash completion
 
 Rerun's listing feature is available through Bash command completion.
