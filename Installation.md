@@ -64,12 +64,19 @@ Path to directory where rerun will write log files
 
 Set 'true' if you want ANSI text effects
 
-Example: 
+Example: Single user rerun setup.
 
     export PATH=$PATH:$HOME/.rerun
     export RERUN_MODULES=$HOME/.rerun/modules
     export RERUN_LOGS=$HOME/.rerun/logs
     [ -t 0 ] && export RERUN_COLOR=true
+
+Example: System wide rerun setup.
+
+    # Copy rerun to /usr/bin/rerun
+    export RERUN_MODULES=/var/rerun/modules
+    export RERUN_LOGS=/var/rerun/logs
+    export RERUN_COLOR=false
 
 ## Bash completion
 
