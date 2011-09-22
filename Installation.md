@@ -103,7 +103,7 @@ Example: System wide rerun setup.
 Rerun's listing feature is available through Bash command completion.
 To enable it, update your `.bash_profile` with a line like so:
 
-    [ -r /path/to/rerun/bash_completion ] && { . /path/to/rerun/bash_completion ; }
+    [ -r $HOME/.rerun/bash_completion ] && source $HOME/.rerun/bash_completion
 
 ## Next steps
 
