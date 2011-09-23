@@ -22,7 +22,7 @@ Virtues `rerun` strives for:
 * Simple convention: Scripts (and optional metadata) are organized into simple directory layout.
 * Development guard rails: Includes a tool to help create modules. The included "stubbs" modules will help you maintain rerun conventions.
 * No root user: Rerun does not assume you are running as root (and I would discourage it if sudo can be used).
-* Nice operating environment: Rerun bash command completion makes it easy to list and use rerun commands.
+* Nice operating environment: Rerun bash command completion makes it easy to list and use rerun commands (with a little color thrown in to boot). 
 
 If this effort strikes your fancy consider a [[Contribution]].
 
