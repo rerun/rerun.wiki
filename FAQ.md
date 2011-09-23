@@ -11,7 +11,8 @@ At this time only Mac OS X and Centos Linux have been tested.
 
 ### Is rerun a big framework?
 
-No. Rerun is a ~700 line shell script and a set of conventions. Most of the project content is documentation.
+No. Rerun is a ~700 line shell script and a set of conventions. Most of this project content is documentation.
+Functionality is delivered through rerun modules. See [stubbs](/dtolabs/rerun/tree/master/modules/stubbs) to make a module.
 
 ### Do I need to know Bash?
 
@@ -20,3 +21,7 @@ Depends:
 No, if you are just running rerun commands. Some amount of shell familiarity is assumed.
 
 Yes, you need to know bash to write modules although a pure bourne shell script will work just fine.
+
+### Do I need development tools?
+
+No. You need a good text editor (e.g., Vim, emacs or Textmate) and a shell.
