@@ -25,4 +25,5 @@ This project is absolutely free open source software (refer to the [[License]]).
 ## Discussion
 
 [Mailing List](https://groups.google.com/group/rerun-discuss) (https://groups.google.com/group/rerun-discuss)   
-[Twitter](https://twitter.com/#!/opsrerun) (https://twitter.com/#!/opsrerun)
+[Twitter](https://twitter.com/#!/opsrerun) (https://twitter.com/#!/opsrerun) 
+IRC: irc.freenode.net #rerun
