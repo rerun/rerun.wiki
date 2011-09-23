@@ -25,3 +25,8 @@ Yes, you need to know bash to write modules although a pure bourne shell script 
 ### Do I need development tools?
 
 You need a good text editor (e.g., Vim, emacs or Textmate) and a shell.
+
+### Frequently Used Analogies
+
+    [10:35pm] gschueler: rerun is like the empty handle for a swiss army knife
+    [10:35pm] gschueler: with a single tool that lets you build other tools
