@@ -1,3 +1,5 @@
+![logo](rerun-logo.png)
+
 Don't tools like chef and puppet for configuration management or
 mcollective, fabric and func for distributed execution already
 cover the bases when it comes to management procedure? 
