@@ -5,6 +5,6 @@
 * [Logging and replay](http://vimeo.com/29498823)
 
 ## Next steps
-[&larr; Why rerun?]([Why rerun?])
+[&larr; Why rerun?](Why-rerun%3F)
 __|__
-[Installation &rarr;]([Installation])
+[Installation &rarr;](Installation)
