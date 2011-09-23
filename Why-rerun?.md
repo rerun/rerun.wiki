@@ -30,7 +30,7 @@ If this effort strikes your fancy consider a [[Contribution]].
 
 ## Why the name?
 
-Who doesn't find inspiration mining [TV culture](http://en.wikipedia.org/wiki/What's_Happening!!) for a suitable campy yet short name for their open source project?
+Who doesn't find inspiration mining [TV culture](http://en.wikipedia.org/wiki/What's_Happening!!) for a suitably campy yet short name for their open source project?
 
 ## Next steps
 
