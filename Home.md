@@ -20,6 +20,8 @@ Note: rerun is not 1.0 yet. We may break some stuff and some things may be less 
 
 If you wonder why somebody would come up with this project, see: [[Why rerun?]].
 
+The [[FAQ]].
+
 This project is absolutely free open source software (refer to the [[License]]). 
 
 ## Discussion
