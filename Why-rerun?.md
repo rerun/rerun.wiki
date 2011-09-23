@@ -17,7 +17,7 @@ Virtues `rerun` strives for:
 * Stupid simple: The `rerun` implementation is one executable script.
 * Clean interface. Put a standard calling syntax on your scripts.
 * Modularity: Scripts are organized into rerun modules.
-* Political ease: In mature orgs, some teams can't foist ruby or python writing skills on other teams.
+* Low barrier of entry: In mature orgs, some teams can't foist ruby or python writing skills on other teams.
 * Path of least resistance. For devs who hand over traditional scripts to the ops side of the house.
 * Simple convention: Scripts (and optional metadata) are organized into simple directory layout.
 * Development guard rails: Includes a tool to help create modules. The included "stubbs" modules will help you maintain rerun conventions.
