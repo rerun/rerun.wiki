@@ -10,7 +10,9 @@ approaches and facilitate handoffs between teams.
 Rerun is aimed more at organizational issues and not technical ones.
 You might find rerun useful for groups that have scripting skills
 but are unable to adopt a more sophisticated (and probably superior) 
-alternative.
+alternative. Rerun can help bridge your efforts from ad hoc scripting
+to modularized formalized procedures that ultimately may be replaced
+by a more sophisticated tool or process.
 
 Virtues `rerun` strives for:
 
