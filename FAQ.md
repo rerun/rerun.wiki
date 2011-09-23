@@ -18,7 +18,7 @@ Functionality is delivered through rerun modules. See [stubbs](/dtolabs/rerun/tr
 
 Depends: 
 
-No, if you are just running rerun commands. Some amount of shell familiarity is assumed.
+No, if you are just executing rerun commands. Some amount of shell familiarity is assumed.
 
 Yes, you need to know bash to write modules although a pure bourne shell script will work just fine.
 
