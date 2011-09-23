@@ -12,23 +12,7 @@ No packaging exists for rerun.  For now, simply "git clone" it.
 
 After it is downloaded, invoke the `rerun -help` to see usage and version:
 
-    $ ./rerun -help
-     _ __ ___ _ __ _   _ _ __
-    | '__/ _ \ '__| | | | '_ \ 
-    | | |  __/ |  | |_| | | | |
-    |_|  \___|_|   \__,_|_| |_|
-    Version: v0.1. License: Apache 2.0.
-    
-    Usage: rerun [-h][-v][-V] [-M <dir>] [-L <dir>] [--checklog <file>] [module:[command [command_args]]]
-    
-    Examples:
-    | $ rerun 
-    | => List all modules.
-    | $ rerun freddy
-    | => List all freddy commands.
-    | $ rerun freddy:dance -jumps 3
-    | => Execute the freddy dance command.
-
+![banner](rerun-banner.png)
 
 Run it without arguments to see a list of installed modules.
 
