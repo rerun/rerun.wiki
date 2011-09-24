@@ -14,3 +14,10 @@ Do you feel the allure of unix style shell scripting? If you answered "yes", the
 And when all else fails see: [[Why-rerun?]].
 
 When you're ready, send a pull request!
+
+
+## Next steps
+
+[&larr; Home](/dtolabs/rerun/wiki)
+__|__
+[Installation &rarr;](Installation)
