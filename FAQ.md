@@ -30,3 +30,4 @@ You need a good text editor (e.g., Vim, emacs or Textmate) and a shell.
 
     [10:35pm] gschueler: rerun is like the empty handle for a swiss army knife
     [10:35pm] gschueler: with a single tool that lets you build other tools
+    [5:16pm] honor: rerun is the ice pick for a bigger conversation
