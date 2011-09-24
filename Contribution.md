@@ -5,3 +5,10 @@ Yes, we take them!
 * Say you like us: [freshmeat](http://freshmeat.net/projects/rerun), [ohloh](http://www.ohloh.net/p/OpsRerun), [twitter](https://twitter.com/#!/opsrerun)
 
 [[rerun-banner.png|alt=Banner]]
+
+
+## Next steps
+
+[&larr; Home](/dtolabs/rerun/wiki)
+__|__
+[Installation &rarr;](Installation)
