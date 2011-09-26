@@ -26,6 +26,16 @@ Yes, you need to know bash to write modules although a pure bourne shell script 
 
 You need a good text editor (e.g., Vim, emacs or Textmate) and a shell.
 
+### Does rerun generate man pages?
+
+The stubbs:docs command will generate a unix style manage page for you if
+you are developing a module.
+
+Users can run "rerun --manual <module>" to see a man page for the given module.
+
+![screenshot](rerun-module-manual.png)
+
+
 ### Frequently Used Analogies
 
     [10:35pm] gschueler: rerun is like the empty handle for a swiss army knife
