@@ -1,6 +1,6 @@
 ## System Requirements
 
-* Bash shell and a unix system environment. 
+* Bash shell and a unix system environment. We've tested on Mac OSX and Centos so far. 
 
 ## Installation
 
