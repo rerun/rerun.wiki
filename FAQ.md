@@ -7,7 +7,7 @@ We have a page just for that question! See: [[Why rerun?]]
 ### What are the system requirements?
 
 A unix environment and a bash shell. 
-At this time only Mac OS X and Centos Linux have been tested.
+At this time only Mac OS X and Centos Linux have been tested. In theory, rerun could work on a Windows host using a cygwin environment (let us know if you try cygwin). 
 
 ### Is rerun a big framework?
 
@@ -37,6 +37,8 @@ Users can run "rerun --manual <module>" to see a man page for the given module.
 
 
 ### Frequently Used Analogies
+
+Fun and odd analogies may strike you while getting to know rerun. We want to keep these for posterity. Send us yours!
 
     [10:35pm] gschueler: rerun is like the empty handle for a swiss army knife
     [10:35pm] gschueler: with a single tool that lets you build other tools
