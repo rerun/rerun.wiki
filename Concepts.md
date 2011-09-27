@@ -6,7 +6,7 @@ _Modules_
 
 _Archives_
 
-: An executable packaged collection of modules and rerun.
+: An executable self-contained packaged set of modules and rerun.
 
 _Replay_
 
