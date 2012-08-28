@@ -8,6 +8,7 @@ Rerun is a lightweight tool building framework useful to those implementing mana
 
 ## Getting started
 
+![rerun logo](rerun-logo.png)
 
 1. See [[Installation]] on obtaining rerun.
 2. The project [README.md](/dtolabs/rerun/blob/master/README.md) provides usage information.
