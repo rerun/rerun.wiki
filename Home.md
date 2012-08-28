@@ -14,7 +14,7 @@ Rerun is a lightweight tool building framework useful to those implementing mana
 4. Contribute to rerun [[Development]]
 5. [[Screencasts]]
 
-![rerun logo](rerun-banner.png)
+![banner](rerun-banner.png)
 
 Note: rerun is not 1.0 yet. We may break some stuff and some things may be less than perfect. However generally rerun works, we’re just setting your expectations a bit lower so you don’t flame us. Thanks!
 
