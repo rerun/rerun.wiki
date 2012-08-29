@@ -12,7 +12,7 @@ At this time only Mac OS X and Centos Linux have been tested. In theory, rerun c
 ### Is rerun a big framework?
 
 No. Rerun is a ~700 line shell script and a set of conventions. Most of this project content is documentation.
-Functionality is delivered through rerun modules. See [stubbs](/dtolabs/rerun/tree/master/modules/stubbs) to make a module.
+Functionality is delivered through rerun modules. See [stubbs](/rerun/rerun/tree/master/modules/stubbs) to make a module.
 
 ### Do I need to know Bash?
 

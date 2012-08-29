@@ -7,7 +7,7 @@
 No packaging exists for rerun.  For now, simply "git clone" it.
 
     cd /tmp
-    git clone git://github.com/dtolabs/rerun.git
+    git clone git://github.com/rerun/rerun.git
     cd rerun
 
 After it is downloaded, invoke the `rerun -help` to see usage and version:
@@ -99,8 +99,8 @@ If you have ideas on how to enhance authorization inside rerun, we'd love to hea
 
 ## Next steps
 
-See [README.md](/dtolabs/rerun/blob/master/README.md) for general usage information.
+See [README.md](/rerun/rerun/blob/master/README.md) for general usage information.
 
-The [stubbs](https://github.com/dtolabs/rerun/tree/master/modules/stubbs)
+The [stubbs](https://github.com/rerun/rerun/tree/master/modules/stubbs)
 module is included and you'll find it useful to create your own modules.
 

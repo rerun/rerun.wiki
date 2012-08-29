@@ -36,6 +36,6 @@ Who doesn't find inspiration mining [TV culture](http://en.wikipedia.org/wiki/Wh
 
 ## Next steps
 
-[&larr; Home](/dtolabs/rerun/wiki)
+[&larr; Home](/rerun/rerun/wiki)
 __|__
 [Installation &rarr;](Installation)

@@ -9,8 +9,8 @@ Rerun is a lightweight tool building framework useful to those implementing mana
 ## Getting started
 
 1. See [[Installation]] on obtaining rerun.
-2. The project [README.md](/dtolabs/rerun/blob/master/README.md) provides usage information.
-3. Make rerun modules with [stubbs](/dtolabs/rerun/tree/master/modules/stubbs).
+2. The project [README.md](/rerun/rerun/blob/master/README.md) provides usage information.
+3. Make rerun modules with [stubbs](/rerun/rerun/tree/master/modules/stubbs).
 4. Contribute to rerun [[Development]]
 5. [[Screencasts]]
 

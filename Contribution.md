@@ -9,6 +9,6 @@ Yes, we take them!
 
 ## Next steps
 
-[&larr; Home](/dtolabs/rerun/wiki)
+[&larr; Home](/rerun/rerun/wiki)
 __|__
 [Installation &rarr;](Installation)
