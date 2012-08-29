@@ -1,3 +1,4 @@
+<<<<<<< HEAD
 `rerun`: Dance your way through standard operating procedure.
 
 ![rerun dance](https://riverdalesecondgrade.wikispaces.com/file/view/rerun-dance-o.gif/247773623/rerun-dance-o.gif)
