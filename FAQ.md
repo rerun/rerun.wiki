@@ -40,7 +40,8 @@ Users can run "rerun --manual <module>" to see a man page for the given module.
 
 Fun and odd analogies may strike you while getting to know rerun. We want to keep these for posterity. Send us yours!
 
-    [10:35pm] gschueler: rerun is like the empty handle for a swiss army knife
-    [10:35pm] gschueler: with a single tool that lets you build other tools
-    [5:16pm] honor: rerun is the ice pick for a bigger conversation
-    [12:42pm] honor: rerun is a script amoeba 
+* rerun is like the empty handle for a swiss army knife with a single tool that lets you build other tools
+* rerun is the ice pick for a bigger conversation
+* rerun is a script amoeba 
+* if you know bash, rerun's got a flat learning curve
+     
