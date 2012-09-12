@@ -1,6 +1,6 @@
 ## System Requirements
 
-* Bash shell and a unix system environment. We've tested on Mac OSX and Centos so far. 
+* Bash shell and a unix system environment. We've tested on Centos, Ubunutu, Mac OSX, and Solaris so far (it's even rumored to run on AIX). 
 
 ## Installation
 
