@@ -7,11 +7,11 @@ We have a page just for that question! See: [[Why rerun?]]
 ### What are the system requirements?
 
 A unix environment and a bash shell. 
-At this time only Mac OS X and Centos Linux have been tested. In theory, rerun could work on a Windows host using a cygwin environment (let us know if you try cygwin). 
+At this time Centos/Ubuntu/RedHat Linux, Mac OS X and Solaris have been tested. In theory, rerun could work on a Windows host using a cygwin environment (let us know if you try rerun on cygwin). 
 
 ### Is rerun a big framework?
 
-No. Rerun is a ~700 line shell script and a set of conventions. Most of this project content is documentation.
+No. Rerun is a small shell script and a set of conventions. Most of this project content is documentation.
 Functionality is delivered through rerun modules. See [stubbs](/rerun/rerun/tree/master/modules/stubbs) to make a module.
 
 ### Do I need to know Bash?
