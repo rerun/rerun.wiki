@@ -93,7 +93,7 @@ To enable it, update your `.bash_profile` with a line like so:
 
 Rerun doesn't have its own built in access control mechanism. Users can see any module if that module's directory has executable permission. Using unix file ownership and permissions can provide a modicum of control. For example, modules might have different owner:group ownership with appropriate owner/group read and execute permissions. 
 
-If fine grained security is important, consider wrapping rerun with a tool that provides it or just user a better tool! 
+If fine grained security is important, consider wrapping rerun with a tool that provides it or just use a better tool! 
 
 If you have ideas on how to enhance authorization inside rerun, we'd love to hear about it though !
 
