@@ -1,6 +1,6 @@
 ## System Requirements
 
-* Bash shell and a unix system environment. We've tested on Centos, Ubunutu, Mac OSX, and Solaris so far (it's even rumored to run on AIX). 
+* Bash shell and a unix system environment. Rerun has been tested on Centos, Ubuntu, Mac OSX, and Solaris so far (it's even rumored to run on AIX given GNU tools). 
 
 ## Installation
 
