@@ -1,6 +1,6 @@
 `rerun`: Dance your way through standard operating procedure.
 
-![mascot logo](mascot-logo.png)
+[[mascot-logo.png|alt=Mascot logo]]
 
 Rerun is a lightweight tool building framework useful to those implementing management procedure with shell scripts.
 
