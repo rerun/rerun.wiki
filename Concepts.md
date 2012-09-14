@@ -18,7 +18,7 @@ _Replay_
 
 _Tests_
 
-: A Command unit test executed like a Replay.
+: A Command unit test script executed by [roundup](https://github.com/bmizerany/roundup).
 
 Of course, there is the basic notion of command dispatch, but that's the basis for this whole project!
 
