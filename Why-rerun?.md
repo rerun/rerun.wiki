@@ -1,5 +1,5 @@
 Don't tools like cfengine, puppet and chef for configuration management or
-mcollective, fabric, salt and func for distributed execution already
+mcollective, juju, fabric, salt and func for distributed execution already
 cover the bases when it comes to management procedure? 
 The answer to that question is "Yes". So why introduce a tool like rerun?
 
