@@ -6,6 +6,8 @@ Rerun is a lightweight tool building framework useful to those implementing mana
 
 [twitter @OpsRerun](https://twitter.com/#!/opsrerun)
 
+[Project Home](http://rerun.github.com/rerun)
+
 ## Getting started
 
 1. See [[Installation]] on obtaining rerun.

@@ -22,4 +22,3 @@ _Tests_
 
 Of course, there is the basic notion of command dispatch, but that's the basis for this whole project!
 
-[&larr; Development](Development)

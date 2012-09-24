@@ -1,5 +1,5 @@
 ## Using
-
+* [README](https://github.com/rerun/rerun/blob/master/README.md)
 * [[Concepts]]
 * [[FAQ]]
 
