@@ -45,5 +45,7 @@ Fun and odd realizations may strike you while getting to know rerun. We want to 
 * rerun is a script amoeba 
 * if you know bash, rerun's got a flat learning curve
 * you should feel guilty, but for the right reasons
-* hitman dispatched
+* hitman has been dispatched
+* "bash" means poop in Norwegian
+* get rerun - otherwise you can't do unit testing if you don't have a unit
      
