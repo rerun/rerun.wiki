@@ -19,15 +19,15 @@ by a more sophisticated tool or process.
 
 Virtues `rerun` strives for:
 
-* Stupid simple: The `rerun` implementation is one executable script.
-* Clean interface. Put a standard calling syntax on your scripts.
-* Modularity: Scripts are organized into rerun modules and commands.
-* Low barrier of entry: In mature orgs, some teams can't foist ruby or python writing skills on other teams.
-* Path of least resistance. For devs who hand over traditional scripts to the ops side of the house.
-* Simple convention: Scripts (and optional metadata) are organized into simple directory layout.
-* Development guard rails: Includes a tool to help create modules. The included "stubbs" module will help you maintain rerun conventions.
-* No root user: Rerun does not assume you are running as root (and I would discourage it, if sudo can be used).
-* Nice operating environment: Bash command completion makes it easy to list and use rerun commands (with a little color thrown in to boot). 
+* _Stupid simple_. The `rerun` implementation is one executable script.
+* _Clean interfaces_. Put a standard calling syntax on your scripts.
+* Modularity. Scripts are organized into rerun modules and commands.
+* _Low barrier of entry_. In mature orgs, some teams can't foist ruby or python writing skills on other teams.
+* _Path of least resistance_. For devs who hand over traditional scripts to the ops side of the house.
+* _Simple convention_. Scripts (and optional metadata) are organized into simple directory layout.
+* _Development guard rails_. Includes a tool to help create modules. The included "stubbs" module will help you maintain rerun conventions.
+* _No root user_. Rerun does not assume you are running as root (and I would discourage it, if sudo can be used).
+* _Nice operating environment_. Bash command completion makes it easy to list and use rerun commands (with a little color thrown in to boot). 
 
 If this effort strikes your fancy consider a [[Contribution]].
 
