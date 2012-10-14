@@ -3,7 +3,7 @@ Fun and odd realizations may strike you while getting to know rerun. We want to 
 * rerun is like the empty handle for a swiss army knife with a single tool that lets you build other tools
 * rerun is the ice pick to a much bigger conversation
 * rerun is a script amoeba 
-* if you know bash, rerun's got a flat learning curve
+* it's got a flat learning curve
 * you should feel guilty, but for the right reasons
 * hitman has been dispatched
 * "bash" means poop in Norwegian
