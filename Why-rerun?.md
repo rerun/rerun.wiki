@@ -9,7 +9,8 @@ traditional shell scripting approaches. Handoff problems typically stem from the
 
 ![logo](rerun-logo.png)
 
-Rerun is aimed more at organizational issues and not technical ones.
+Rerun is aimed at organizational issues and not technical ones.
+Rerun wants to help you raise the bar on the tools you want to write in traditional shell.
 You might find rerun useful for groups that have scripting skills
 but are unable to adopt a more sophisticated (and probably superior) 
 alternative. Rerun can help bridge your efforts from ad hoc scripting
