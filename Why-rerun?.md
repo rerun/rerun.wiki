@@ -1,11 +1,11 @@
 Don't tools like cfengine, puppet and chef for configuration management or
 mcollective, juju, fabric, salt and func for distributed execution already
-cover the bases when it comes to management procedure? 
-The answer to that question is "Yes". So why introduce a tool like rerun?
+cover the bases when it comes to automation? 
+The answer to that question is most likely "Yes". So why introduce a tool like rerun?
 
 During my travels through large mature enterprise organizations I see
-a not-so-uncommon need to enhance traditional shell scripting 
-approaches and facilitate handoffs between teams.
+a pretty common need to improve handoffs between teams that use 
+traditional shell scripting approaches.
 
 ![logo](rerun-logo.png)
 
