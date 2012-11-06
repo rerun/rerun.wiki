@@ -17,9 +17,5 @@ _Archives_
 
 * An executable self-contained packaged set of Modules and rerun. Archives provide an easy distribution format.
 
-_Replay_
-
-* A log of a Command execution and its output that can be re-executed or compared to another.
-
 Of course, there is the basic notion of command dispatch, but that's the basis for this whole project!
 
