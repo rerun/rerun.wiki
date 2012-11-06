@@ -7,7 +7,3 @@ Vimeo videos:
 
 Tell us about videos you'd like to see!
 
-## Next steps
-[&larr; Home](/rerun/rerun/wiki)
-__|__
-[Installation &rarr;](Installation)
