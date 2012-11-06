@@ -36,9 +36,3 @@ If this effort strikes your fancy consider a [[Contribution]].
 Who doesn't find inspiration mining [TV culture](http://en.wikipedia.org/wiki/What's_Happening!!) for a suitably campy yet short name for their open source project?
 
 ![rerun dance](https://riverdalesecondgrade.wikispaces.com/file/view/rerun-dance-o.gif/247773623/rerun-dance-o.gif)
-
-## Next steps
-
-[&larr; Home](/rerun/rerun/wiki)
-__|__
-[Installation &rarr;](Installation)
