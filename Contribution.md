@@ -7,8 +7,3 @@ Yes, we take them!
 [[rerun-banner.png|alt=Banner]]
 
 
-## Next steps
-
-[&larr; Home](/rerun/rerun/wiki)
-__|__
-[Installation &rarr;](Installation)
