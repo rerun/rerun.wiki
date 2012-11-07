@@ -8,6 +8,7 @@ Rerun is a lightweight tool building framework useful to those implementing mana
 
 [Project Home](http://rerun.github.com/rerun)
 
+![build status](https://secure.travis-ci.org/rerun/rerun.png)
 ## Getting started
 
 1. See [[Installation]] on obtaining rerun.
