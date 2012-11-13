@@ -22,16 +22,23 @@ After it is downloaded, invoke the `rerun -help` to see usage and version:
 
 ![banner](rerun-banner.png)
 
+Add rerun to your `$PATH`.
+
 Run it without arguments to see a list of installed modules.
 
-    $ ./rerun 
-    [modules]
-      stubbs: "Simple rerun module builder"
+    $ rerun 
+    Available modules in "/Users/alexh/rerun/modules":
+    stubbs: "Simple rerun module builder"
 
 Successful installation results in a module listing (stubbs module is included by default).
 
-If you care about system packaging (e.g. RPM, DEB), feel free to contribute your ideas. 
-We're also thinking of building rerun modules distribution around git (ala [homebrew](https://github.com/mxcl/homebrew/wiki)).
+
+## Bash completion
+
+Rerun's listing feature is available through Bash command completion.
+To enable it, update your `.bash_profile` with a line like so:
+
+    [ -r $HOME/rerun/bash_completion ] && source $HOME/rerun/bash_completion
 
 ## Environment
 
@@ -48,10 +55,6 @@ that specifies a directory of rerun modules.
 If `$RERUN_MODULES` is not set, rerun checks the current working directory for a 
 subdirectory called "modules".
 
-`RERUN_LOGS`
-
-Path to directory where rerun will write log files
-
 `RERUN_COLOR`
 
 Set 'true' if you want ANSI text effects
@@ -65,9 +68,9 @@ or it could be a "role" account used for administration tasks
 
 Example: Single user rerun setup.
 
-    export PATH=$PATH:$HOME/.rerun
-    export RERUN_MODULES=$HOME/.rerun/modules
-    export RERUN_LOGS=$HOME/.rerun/logs
+    export PATH=$PATH:$HOME/rerun
+    export RERUN_MODULES=$HOME/rerun/modules
+    export RERUN_LOGS=$HOME/rerun/logs
     [ -t 0 ] && export RERUN_COLOR=true
 
 
@@ -76,26 +79,12 @@ Example: Single user rerun setup.
 System wide setup can make sense if rerun is used to
 manage any system task. 
 
-If you're sharing a system wide rerun install with
-other users, be sure they have write access to the `RERUN_LOGS`
-directory (e.g., perhaps through group membership).
-Also, take care to define policy around who can execute
-rerun and what modules they are allowed to see.
-
 Example: System wide rerun setup.
 
     # Copy rerun to /usr/bin/rerun
     export RERUN_MODULES=/var/rerun/modules
     export RERUN_LOGS=/var/rerun/logs
     export RERUN_COLOR=false
-
-
-## Bash completion
-
-Rerun's listing feature is available through Bash command completion.
-To enable it, update your `.bash_profile` with a line like so:
-
-    [ -r $HOME/.rerun/bash_completion ] && source $HOME/.rerun/bash_completion
 
 ## Authorization
 
