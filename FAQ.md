@@ -16,11 +16,9 @@ Functionality is delivered through rerun modules. See [stubbs](/rerun/rerun/tree
 
 ### Do I need to know Bash?
 
-Depends: 
+No. If you are just executing rerun commands you just need some amount of command-line shell familiarity.
 
-No, if you are just executing rerun commands. Some amount of shell familiarity is assumed.
-
-Yes, you need to know bash to write modules although a pure bourne shell script will work just fine.
+Rerun allows you to create modules in a supported interpreted language (currently, bash and python). 
 
 ### Do I need development tools?
 
