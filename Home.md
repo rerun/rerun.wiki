@@ -2,7 +2,9 @@
 
 [[mascot-logo.png|alt=Mascot logo]]
 
-Rerun is a lightweight tool building framework useful to those implementing management procedure with shell scripts.
+If you’ve got a bunch of loose unstructured shell scripts, rerun will help you turn them into testable automation modules.
+
+Minimalism is rerun’s goal. It will try to stay out of your way yet take care of some of your grunt work.
 
 [twitter @OpsRerun](https://twitter.com/#!/opsrerun)
 
