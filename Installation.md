@@ -4,7 +4,15 @@
 
 ## Installation
 
-No packaging exists for rerun.  For now, simply "git clone" it.
+### From RPM
+
+Go to the downloads page, https://github.com/rerun/rerun/downloads, and pick the latest RPM. Eg,
+
+    rpm -i https://github.com/downloads/rerun/rerun/rerun-1.0-91.noarch.rpm
+
+### From source
+
+Simply "git clone" it.
 
     cd /tmp
     git clone git://github.com/rerun/rerun.git
@@ -103,4 +111,3 @@ See [README.md](/rerun/rerun/blob/master/README.md) for general usage informatio
 
 The [stubbs](https://github.com/rerun/rerun/tree/master/modules/stubbs)
 module is included and you'll find it useful to create your own modules.
-
