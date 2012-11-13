@@ -100,3 +100,5 @@ See [README.md](/rerun/rerun/blob/master/README.md) for general usage informatio
 
 The [stubbs](https://github.com/rerun/rerun/tree/master/modules/stubbs)
 module is included and you'll find it useful to create your own modules.
+
+Visit the https://github.com/rerun-modules site to find contributed rerun modules.
