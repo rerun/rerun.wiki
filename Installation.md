@@ -19,8 +19,15 @@ Simply "git clone" it.
     cd rerun
 
 After it is downloaded, invoke the `rerun -help` to see usage and version:
-
-![banner](rerun-banner.png)
+```
+$ rerun -help
+  _ __ ___ _ __ _   _ _ __
+ | '__/ _ \ '__| | | | '_ \ 
+ | | |  __/ |  | |_| | | | |
+ |_|  \___|_|   \__,_|_| |_|
+ Version: 1.0. License: Apache 2.0.
+usage: rerun [-h][-v][-V] [-M <dir>] [--answer <file>] [module:[command [options]]]
+```
 
 Add rerun to your `$PATH`.
 
