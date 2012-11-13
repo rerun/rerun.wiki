@@ -14,13 +14,13 @@ Go to the downloads page, https://github.com/rerun/rerun/downloads, and pick the
 
 Simply "git clone" it.
 
-    cd /tmp
+    cd $HOME
     git clone git://github.com/rerun/rerun.git
     cd rerun
 
 After it is downloaded, invoke the `rerun -help` to see usage and version:
 ```
-$ rerun -help
+$ ./rerun -help
   _ __ ___ _ __ _   _ _ __
  | '__/ _ \ '__| | | | '_ \ 
  | | |  __/ |  | |_| | | | |
