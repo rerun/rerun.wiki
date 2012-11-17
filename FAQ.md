@@ -20,6 +20,10 @@ No. If you are just executing rerun commands you just need some amount of comman
 
 Rerun allows you to create modules in a supported interpreted language (currently, bash and python). 
 
+### Any pointers to shell programming and utilities?
+
+See: http://shellhaters.heroku.com/posix
+
 ### Do I need development tools?
 
 You need a good text editor (e.g., Vim, emacs or Textmate) and a shell.
