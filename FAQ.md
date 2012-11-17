@@ -22,6 +22,8 @@ Rerun allows you to create modules in a supported interpreted language (currentl
 
 ### Any pointers to shell programming and utilities?
 
+Tip#1: Stick with POSIX syntax.
+
 See: http://shellhaters.heroku.com/posix
 
 ### Do I need development tools?
