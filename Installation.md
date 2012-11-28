@@ -4,11 +4,23 @@
 
 ## Installation
 
-### From RPM
+### Using YUM and RPM
 
-Go to the downloads page, https://github.com/rerun/rerun/downloads, and pick the latest RPM. Eg,
+* Install [Rerun](http://rerun.github.com/rerun) itself by obtaining the latest "rerun" RPM package link from [Rerun Downloads](https://github.com/rerun/rerun/downloads) page and executing the following command (replacing example URL):
+```
+rpm -Uvh https://github.com/downloads/rerun/rerun/rerun-1.0-124.noarch.rpm
+```
 
-    rpm -i https://github.com/downloads/rerun/rerun/rerun-1.0-91.noarch.rpm
+* Install the latest version of the rerun-modules Yum repo definition by obtaining the latest "rerun-modules-repo" (*not* "rerun-modules-yum-repo")  RPM package link from [Rerun Modules Downloads](https://github.com/rerun-modules/rerun-modules/downloads) and executing the following command (replacing example URL):
+```
+rpm -Uvh https://github.com/downloads/rerun-modules/rerun-modules/rerun-modules-repo-1.0-21.noarch.rpm
+```
+
+* Install all the latest rerun modules:
+```
+yum -y --disablerepo '*' --enablerepo 'rerun-modules' install '*'
+```
+
 
 ### From source
 
