@@ -8,4 +8,4 @@ Fun and odd realizations may strike you while getting to know rerun. We want to 
 * hitman has been dispatched
 * "bash" means poop in Norwegian
 * you can't do unit testing if you don't have a unit
-     
+* rerun is addictive. yah, like crack
