@@ -18,7 +18,7 @@ Functionality is delivered through rerun modules. See [stubbs](/rerun/rerun/tree
 
 No. If you are just executing rerun commands you just need some amount of command-line shell familiarity.
 
-Rerun allows you to create modules in a supported interpreted language (currently, bash and python). 
+If you are creating modules and implementing command scripts, basic shell scripting is assumed. Rerun itself is written using Bash.
 
 ### Any pointers to shell programming and utilities?
 
@@ -30,15 +30,10 @@ See: http://shellhaters.heroku.com/posix for a great table of contents.
 
 You need a good text editor (e.g., Vim, emacs or Textmate) and a shell.
 
-### Does rerun generate man pages?
+### Does rerun have software dependencies?
 
-The stubbs:docs command will generate a unix style manage page for you if
-you are developing a module.
-
-Users can run "rerun --manual <module>" to see a man page for the given module.
-
-![screenshot](rerun-module-manual.png)
-
+Rerun itself depends on the bash shell and a small number of ubiquitous unix utilities like grep and awk.
+If you are generating documentation using the `stubbs:docs` command, you will also need pygmentize and markdown.
 
 ### Odd and Humorous
 
