@@ -17,7 +17,7 @@ _Archives_
 
 * An executable self-contained packaged set of Modules and rerun. Archives provide an easy distribution format.
 
--Metadata_
+_Metadata_
 
 * A set of properties about a module, command or option. Metadata properties are simple key value pairs (e.g., PROP=VAL)
 
