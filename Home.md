@@ -21,7 +21,7 @@ Minimalism is rerun’s goal. It will try to stay out of your way yet take care 
 4. Contribute to rerun [[Development]] or create a module [rerun-modules](https://github.com/rerun-modules).
 5. [[Screencasts]]
 
-Note: rerun is not 1.0 yet. We may break some stuff and some things may be less than perfect. However generally rerun works, we’re just setting your expectations a bit lower so you don’t flame us. Thanks!
+Note: rerun is in its early stages. We may break some stuff and some things may be less than perfect. However generally rerun works, we’re just setting your expectations a bit lower so you don’t flame us. Thanks!
 
 
 ## About
