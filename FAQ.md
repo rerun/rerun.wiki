@@ -22,9 +22,9 @@ If you are creating modules and implementing command scripts, basic shell script
 
 ### Any pointers to shell programming and utilities?
 
-Tip#1: Stick with [POSIX syntax](http://pubs.opengroup.org/onlinepubs/9699919799/utilities/contents.html).
+Tip#1: Stick with [POSIX syntax](http://pubs.opengroup.org/onlinepubs/9699919799/utilities/contents.html) for best compatibility. See: http://shellhaters.heroku.com/posix for a great table of contents.
 
-See: http://shellhaters.heroku.com/posix for a great table of contents.
+Steve Parker has a well known tutorial for bash scripting: http://steve-parker.org/sh/sh.shtml
 
 ### Do I need development tools?
 
