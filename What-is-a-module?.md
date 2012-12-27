@@ -1,0 +1,45 @@
+## What is a module?
+
+A module is how rerun organizes commands. 
+Think of a module as a command library. 
+Sometimes the commands in a module interoperate.
+Each command in a module has a corresponding shell script. 
+
+At the file level, a module is a directory 
+layout convention that rerun knows about.
+The `rerun` command itself does nothing
+other than lookup the command script
+from the module directory structure and pass 
+any user arguments to it.
+
+All the work is done by the module.
+
+### Why do we want a new module?
+
+Generally, you create a new module any time you want to 
+capture some process into a set of commands. Often times,
+each command will be the official implementation for one
+of your valuable "keeper scripts".
+
+### Whats important to a module?
+
+ease of use, docs, testable, 
+
+### How do I create a module?
+
+Stubbs is a tool to help you develop and maintain your own rerun modules.
+
+The stubbs module contains a set of commands that guide you
+through the normal development cycle:
+
+* Create a module. 
+* Add a command.
+* Add options to the command.
+* Edit and Test the command.
+* Release a module.
+
+_Stubbs interactive mode_
+
+Sometimes building up a command line is inconvenient.
+
+The following stubbs commands support an interactive mode: add-module, add-command, add-option, rm-option.
