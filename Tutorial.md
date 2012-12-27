@@ -8,7 +8,7 @@ A 15 minute tutorial describing how to use stubbs to create a new rerun module.
 
 ## The waitfor module
 
-Imagine we have a set of keeper scripts useful 
+Imagine we have a set of scripts useful 
 to check and verify things. 
 For example, we might want to know:
 
@@ -16,7 +16,7 @@ For example, we might want to know:
 * when does a file contain a particular text string?
 * when does a URL respond with the expected output?
 
-Generally, we imagine there is a set of commands useful 
+Generally, we can imagine there is a set of commands useful 
 for checking the state of something. Sometimes it's required
 to wait for the thing to be reached so the ability to retry
 up to a maximum period of time are important as general options.
@@ -100,9 +100,6 @@ Nothing happens. Well that's to be expected. Stubbs
 doesn't do all the work. We've basically got an empty
 command script. 
 
-Chances are your command will take parameters you want
-your script to use.  
-
 ### New options
 
 The "waitfor:ping" command will need to take parameters to
@@ -142,15 +139,15 @@ The rerun listing mode will display the command usage:
         --host <>: "the host to reach"
         [ --interval <30>]: "seconds between checks"
 
-You can see the listing shows
-two options have been defined for the ping command. 
+The listing shows two options have been defined for the ping command. 
 
 The option values specified by the user will be
 accessible as shell variables to the command script.
+In this case, those variables will be `HOST` and `INTERVAL`.
 
 ### Edit and test the command 
 
-Time to make the command do something. Each rerun
+It's time to make the command do something. Each rerun
 command has a corresponding script which implements it.
 The rerun convention dictates the script location will be:
 
@@ -160,13 +157,12 @@ In the case of the waitfor:ping command the path would be:
 
     $RERUN_MODULES/waitfor/commands/ping/script
     
-For convenience, the "stubbs:edit" command opens the script in your $EDITOR.
+For convenience, the "stubbs:edit" command opens the script in your `$EDITOR`.
 
     rerun stubbs:edit --module waitfor --command ping
 
 Opening the generated script file will show something similar to 
 the content below (some of the comment lines have been left out).
-
 
     #!/usr/bin/env bash
      
@@ -301,26 +297,27 @@ The body of the test function executes the `exit 1` command.
 This will cause the test function to fail. Any command that
 exits with a non-zero exit code will cause the test to fail.
 
-    #!/usr/bin/env roundup
-    #
-    #/ usage:  rerun stubbs:test -m waitfor -p ping [--answers <>]
-    #
-     
-    # Helpers
-    # -------
-    [[ -f ./functions.sh ]] && . ./functions.sh
-     
-    # The Plan
-    # --------
-    describe "ping"
-     
-    # ------------------------------
-    # Replace this test. 
-    it_fails_without_a_real_test() {
-        exit 1
-    }
-    # ------------------------------     
-    
+```
+#!/usr/bin/env roundup
+#
+#/ usage:  rerun stubbs:test -m waitfor -p ping [--answers <>]
+#
+ 
+# Helpers
+# -------
+[[ -f ./functions.sh ]] && . ./functions.sh
+ 
+# The Plan
+# --------
+describe "ping"
+ 
+# ------------------------------
+# Replace this test. 
+it_fails_without_a_real_test() {
+    exit 1
+}
+# ------------------------------     
+```
 
 Let's replace the test with a useful one. The waitfor:ping
 command takes a required option, "--host". Let's be sure
