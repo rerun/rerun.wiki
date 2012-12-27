@@ -1,5 +1,3 @@
-## What is a module?
-
 A module is how rerun organizes commands. 
 Think of a module as a command library. 
 Sometimes the commands in a module interoperate.
