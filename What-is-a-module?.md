@@ -30,7 +30,9 @@ a set of docs suitable for two kinds of users:
 * end user docs explain how to use the commands in the module
 * developer docs that make the code visible and help in fixing bugs or add new features
 
-Beyond this, the module should include a set of tests so anybody can verify the module works as intended.
+Use `stubbs:docs` to generate a documentations site whenever you release your module.
+
+Beyond this, the module should include a set of tests so anybody can verify the module works as intended. The `stubbs:test` command will run your test plans.
 
 ### How do I create a module?
 
