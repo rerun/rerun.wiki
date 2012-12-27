@@ -34,7 +34,7 @@ Beyond this, the module should include a set of tests so anybody can verify the 
 
 ### How do I create a module?
 
-Stubbs is a tool to help you develop and maintain your own rerun modules.
+[Stubbs](https://github.com/rerun/rerun/tree/master/modules/stubbs) is a tool to help you develop and maintain your own rerun modules.
 
 The stubbs module contains a set of commands that guide you
 through the normal development cycle:
