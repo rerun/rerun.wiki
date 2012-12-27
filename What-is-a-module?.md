@@ -19,9 +19,18 @@ capture some process into a set of commands. Often times,
 each command will be the official implementation for one
 of your valuable "keeper scripts".
 
-### Whats important to a module?
+### Whats important to releasing a module?
 
-ease of use, docs, testable, 
+It's good to imagine taking care of your module after you finish it.
+Of course, you want ease of use. The rerun modular interface helps
+users of the module by giving them a predictable command line syntax.
+Documentation always helps an end user. The module should come with 
+a set of docs suitable for two kinds of users:
+
+* end user docs explain how to use the commands in the module
+* developer docs that make the code visible and help in fixing bugs or add new features
+
+Beyond this, the module should include a set of tests so anybody can verify the module works as intended.
 
 ### How do I create a module?
 
