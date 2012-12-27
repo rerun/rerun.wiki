@@ -1,0 +1,484 @@
+A 15 minute tutorial describing how to use stubbs to create a new rerun module.
+
+## Getting started
+
+* See the [[Installation]] guide to learn how to install rerun.
+* Read [[What is a module?]] to learn about what a module is.
+
+
+## The waitfor module
+
+Imagine we have a set of keeper scripts useful 
+to check and verify things. 
+For example, we might want to know:
+
+* when is a host reachable to a ping?
+* when does a file contain a particular text string?
+* when does a URL respond with the expected output?
+
+Generally, we imagine there is a set of commands useful 
+for checking the state of something. Sometimes it's required
+to wait for the thing to be reached so the ability to retry
+up to a maximum period of time are important as general options.
+
+During the tutorial you will also learn the general
+development cycle for a module:
+
+* Create a module.
+* Add a command and any options.
+* Edit and Test the command.
+* Release a module.
+
+### Create module
+
+The first step is to create a new module structure.
+Use `stubbs:add-module` to create the "waitfor" module.
+
+    rerun stubbs:add-module --module waitfor --description "utility commands that wait for a condition."
+    
+The stubbs:add-module command doesn't do to much other than
+create the direcotry structure and initial files. 
+Stubbs writes the files relative to the `$RERUN_MODULES` directory.
+By default, $RERUN_MODULES is relative to your `rerun` executable.
+You can set this to another abitrary location if need be.
+
+The `tree` command shows off the minimal directory structure 
+created for the new module.
+
+```
+modules/waitfor/
+|-- commands
+|-- lib
+|   `-- functions.sh
+`-- metadata
+```
+
+It's nearly an empty module structure. To make the module useful,
+add a command.
+
+### New command
+
+We want a command called "ping" that will have the job of
+checking the ping status of a host.
+
+Use  `stubbs:add-command` to create a new command for the waitfor module.
+
+    rerun stubbs:add-command --module waitfor --command ping --description "wait for ping response from host"
+
+You can see the add-command produces more output. Two files
+to note are "script" and "ping-1-test.sh" files.
+
+    Wrote command script: /Users/alexh/rerun/modules/waitfor/commands/ping/script
+    Wrote test script: /Users/alexh/rerun/modules/waitfor/tests/ping-1-test.sh
+
+The "script" file is what will be executed by rerun anytime 
+somebody calls `rerun waitfor:ping`. The "ping-1-test.sh" 
+file contains the test plan for the waitfor:ping command.
+
+Using the `tree` command again shows the module directory structure
+after adding the new "ping" command:
+
+```
+modules/waitfor/
+|-- commands
+|   `-- ping
+|       |-- metadata
+|       `-- script
+|-- lib
+|   `-- functions.sh
+|-- metadata
+`-- tests
+    |-- functions.sh
+    `-- ping-1-test.sh
+```
+
+The command is ready to run. Try the new waitfor:ping command:
+
+    $ rerun waitfor:ping
+
+Nothing happens. Well that's to be expected. Stubbs
+doesn't do all the work. We've basically got an empty
+command script. 
+
+Chances are your command will take parameters you want
+your script to use.  
+
+### New options
+
+The "waitfor:ping" command will need to take parameters to
+specify which server to reach or how long to wait between checks.
+
+* host: the server to reach
+* interval: the seconds between each check
+
+Create a new option so users can specify which host to reach.
+
+    rerun stubbs:add-option \
+      --option host -description "the host to reach" \
+      --module waitfor --command ping \
+      --required false --export false \
+      --default '""'
+
+The "stubbs:add-option" command produces output showing
+new module files. They declare the option and assign the 
+option to the command.
+
+    Wrote option metadata: /Users/alexh/rerun/modules/blar/options/host/metadata
+    Updated command metadata:  /Users/alexh/rerun/modules/blar/commands/ping/metadata
+    Updated command script header: /Users/alexh/rerun/modules/blar/commands/ping/script
+
+Next, create an option specifying how long to wait between checks.
+
+    rerun stubbs:add-option \
+      --option interval -description "seconds between checks" \
+      --module waitfor --command ping \
+      --required false --export false \
+      --default 30
+
+The rerun listing mode will display the command usage:
+
+    $ rerun waitfor
+    ping: "wait for ping response from host"
+        --host <>: "the host to reach"
+        [ --interval <30>]: "seconds between checks"
+
+You can see the listing shows
+two options have been defined for the ping command. 
+
+The option values specified by the user will be
+accessible as shell variables to the command script.
+
+### Edit and test the command 
+
+Time to make the command do something. Each rerun
+command has a corresponding script which implements it.
+The rerun convention dictates the script location will be:
+
+    $RERUN_MODULES/$MODULE/commands/$COMMAND/script
+
+In the case of the waitfor:ping command the path would be:
+
+    $RERUN_MODULES/waitfor/commands/ping/script
+    
+For convenience, the "stubbs:edit" command opens the script in your $EDITOR.
+
+    rerun stubbs:edit --module waitfor --command ping
+
+Opening the generated script file will show something similar to 
+the content below (some of the comment lines have been left out).
+
+
+    #!/usr/bin/env bash
+     
+    #/ command: waitfor:ping: "wait for ping response from host"
+    #/ usage: rerun waitfor:ping [options]
+     
+    . $RERUN_MODULE_DIR/lib/functions.sh ping || { 
+      echo >&2 "Failed loading function library." ; exit 1 ; 
+    }
+     
+    trap 'rerun_die $? "*** command failed: waitfor:ping. ***"' ERR
+    set -o nounset -o pipefail
+     
+    #/ rerun-variables: RERUN, RERUN_VERSION, RERUN_MODULES, RERUN_MODULE_DIR
+    #/ option-variables: HOST INTERVAL
+     
+    rerun_options_parse "$@"
+     
+    # Command implementation
+    # ----------------------
+     
+    # - - -
+    # Put the command implementation here.
+    # - - -
+     
+    # Done. Exit with last command exit status.
+     
+    exit $?
+
+For the most part, you will typically focus below
+the “Command implementation” part of the file. 
+Above the Command implementation section is
+boiler plate code that takes care of sourcing
+the module function library, sets up error handling
+and parses the command line options.
+
+To create the implementation, let's use the `until`
+control structure to continuously ping
+the host until it is reachable.
+
+    # Command implementation
+    # ----------------------
+    
+    # - - -
+    until ( ping -c 1 $HOST | grep -q ^64 )
+    do
+       sleep $INTERVAL
+       echo Pinging $HOST...
+    done
+     
+    echo "OK: $HOST is pingable."
+    # - - -
+     
+    exit $?
+
+The `HOST` and `INTERVAL` variables are declared
+by the command options: --host and --interval.
+When the command runs, the `rerun_options_parse`
+function reads the command input and assigns
+those variables.
+
+Give the command a try. Specify localhost since we
+know that will be pingable:
+
+    $ rerun waitfor:ping --host localhost --interval 1
+    OK: localhost is pingable.
+
+As expected, localhost is reachable with ping.
+    
+#### Running tests
+
+How do you know your command will always work? 
+Write a test to find out and then run the test regularly!
+Stubbs makes this easy by including the simple
+test framework called [roundup](http://bmizerany.github.com/roundup/).
+A test written in roundup is just another simple shell script
+following a few simple conventions.
+
+Whenever a command is created by `stubbs:add-command`,
+a roundup test plan is generated for the command. Each test plan
+can have multiple tests. 
+
+To run a test use `stubbs:test` and specify your module.
+
+    $ rerun stubbs:test --module waitfor
+    ========================================================
+     TESTING MODULE: waitfor
+    =========================================================
+    ping
+      it_fails_without_a_real_test:                    [FAIL]
+    =========================================================
+    Tests:    1 | Passed:   0 | Failed:   1
+
+Each test run can result with either a "PASS" or "FAIL" status.
+In the example, above the boiler plate test called 
+"`it_fails_without_a_real_test`" fails intentionally. Of course,
+the test is designed to fail so you will be prompted 
+to replace it with a useful one.
+
+If you have more than one command in your module you'll end
+up having multiple test plans. To execute just a single
+plan use the `--plan` flag. The following runs just the
+test plan for the waitfor:ping command:
+
+    rerun stubbs:test --module waitfor --plan ping
+
+Generally, each plan corresponds to a command in the module.
+This is just a naming convention though. You can add test plans
+and name them according to roundup's file naming convention:
+
+    *-test.sh
+    
+#### Writing tests
+
+Writing tests for your module is easy. 
+You only need to know shell scripting
+and roundup's simple conventions. Below you see the boilerplate
+roundup script for the waitfor:ping command. It's roughly divided
+into two sections. The first section defines any helper functions
+and describes the plan. The `describe` function is just for logging
+purposes. Round up tests are written as shell functions prefixed
+with "`it_`. Any command that exits non-zero inside a test function
+will cause the test to fail.
+
+Let's look at the "`it_fails_without_a_real_test`" test function.
+Firstly, it's name is descriptive. Imagine if you replaced the 
+underscore characters with spaces. It would then read:
+"it fails without a real test". The function name should express
+the intent of the test.
+
+The body of the test function executes the `exit 1` command. 
+This will cause the test function to fail. Any command that
+exits with a non-zero exit code will cause the test to fail.
+
+    #!/usr/bin/env roundup
+    #
+    #/ usage:  rerun stubbs:test -m waitfor -p ping [--answers <>]
+    #
+     
+    # Helpers
+    # -------
+    [[ -f ./functions.sh ]] && . ./functions.sh
+     
+    # The Plan
+    # --------
+    describe "ping"
+     
+    # ------------------------------
+    # Replace this test. 
+    it_fails_without_a_real_test() {
+        exit 1
+    }
+    # ------------------------------     
+    
+
+Let's replace the test with a useful one. The waitfor:ping
+command takes a required option, "--host". Let's be sure
+it causes an error if the user does not specify it.
+We'll name the function "it fails without required options"
+to express the intent of the test.
+    
+    it_fails_without_required_options() {
+        OUT=$(mktemp /tmp/waitfor:ping-XXXX)
+        ! rerun waitfor:ping 2> $OUT
+        grep 'missing required option: --maxtries' $OUT
+        rm $OUT
+    }
+
+The test implementation is simple. 
+
+* A temporary file is created to store the command output. 
+* The waitfor:ping command is executed. Adding the `!` before
+the rerun command negates the error caused by the missing option.
+* Grep is used to check the output file for the expected string.
+* The temporary file is removed to clean up.
+
+Let's add a functional test. This time let's confirm local host can
+be reached.
+
+    it_reaches_localhost() {
+        OUT=$(mktemp /tmp/waitfor:ping-XXXX)
+        rerun waitfor:ping --host localhost> $OUT
+        grep 'OK: localhost is pingable.' $OUT
+        rm $OUT
+    }
+
+Again, the test implementation is straightforward and follows
+the pattern from our first test. 
+
+Run the tests again.
+
+    $ rerun stubbs: test --module waitfor --plan ping
+    =========================================================
+     TESTING MODULE: waitfor 
+    =========================================================
+    ping
+      it_fails_without_required_options:               [PASS]
+      it_reaches_localhost:                            [PASS]
+    =========================================================
+    Tests:    2 | Passed:   2 | Failed:   0
+
+Successful tests! From here on you can work in a "test-driven"
+style to be sure you own your code and not the other way around!
+
+#### Wash, rinse and repeat
+
+For any other commands you want to add to your module, 
+you follow the same cycle:
+
+* creating a command
+* adding any options it needs
+* editing and testing your command
+
+### Releasing the module
+
+Eventually, you'll finish adding and implementing commands
+and want to put your module into operation. Releasing
+your module brings up a few concerns. 
+
+* How to document the module so you don't have to be around to answer questions?
+* What's the best way to distribute it?
+* How to handle dependencies your module might have?
+
+#### Documenting
+
+You won't always be around to answer questions about how to use or
+modify your module. This is where documentation comes into play.
+Writing docs is tedious work and takes time to make it something
+easy to use and easy for you to keep up. To make documentation easier,
+`stubbs:docs` will generate documentation pages from your module source.
+
+    $ rerun stubbs:docs --module waitfor
+    Unix manual: /Users/alexh/rerun/modules/blar/docs/blar.1
+    HTML site: /Users/alexh/rerun/modules/blar/docs/index.html
+
+Two kinds of output are produced. Nroff is generated for a Unix manual page.
+You can use the `nroff` command to render it:
+
+    $ nroff -man /Users/alexh/rerun/modules/blar/docs/blar.1 | more
+
+An HTML site is created which you can browse from the index.
+
+The stubbs:docs command generates a lot of documentation just from
+the source of your module. Here's what comes for free:
+
+* Module index page: Describes basic module usage. 
+Links to pages describing commands, options, tests and function libraries.
+* Per- command page: Gives a command synopsys, 
+lists any tests and provides links to see HTML 
+renderings of the command script sources and test plans.
+* Per option page: Gives option synopsys, lists any commands that use the option.
+
+##### README files
+
+You'll notice throughout the HTML documentation there is an empty section
+called "README". The stubbs:docs command looks for README.md files
+in the module source tree and inserts their text into the corresponding
+HTML page.
+
+Here are the locations stubbs:docs looks for README.md files:
+
+* `RERUN_MODULE_DIR/README.md`: Add general usage information about the module.
+* `RERUN_MODULE_DIR/commands/$COMMAND/README.md`: Add use case examples for each command.
+* `RERUN_MODULE_DIR/options/$OPTION/README.md`: Add use case examples for each option.
+
+#### Packaging
+
+Your rerun module can run where you developed it. You can copy the rerun
+modules directory (eg, `$RERUN_MODULES`) to other hosts but that's messy
+and doesn't make handoffs easy.
+
+The `stubbs:archive` command can create a distribution of your
+modules. There are two kinds of archive formats: bin and rpm.
+The `--format` option lets you specify what kind of archive ("bin" is default).
+
+_bin format_
+
+The "bin" format is a self-extracting shell script. 
+It will include any modules you specify and the invoking rerun itself.
+
+
+    $ rerun stubbs:archive --modules "waitfor"
+    Wrote self extracting archive script: /Users/alexh/rerun/rerun.bin
+
+You can then execute the rerun.bin file like you would execute rerun.
+
+    $ ./rerun.bin
+      waitfor: "utility commands that wait for a condition." - 1.0.0
+
+    $ ./rerun.bin waitfor:ping --host localhost
+
+_rpm format_
+
+The "rpm" format works a bit differently than the "bin" format
+in that it packages up single modules into an RPM. 
+
+Here's how to create an RPM for the waitfor module:
+
+    rerun stubbs:archive --modules waitfor --format rpm
+
+In case your module needs commands that come from external
+dependencies accessible as RPMs use the `EXTERNALS` property.
+
+```
+$ cat modules/waitfor/metadata
+# generated by stubbs:add-module
+# Wed Dec 26 14:38:37 PST 2012
+NAME=waitfor
+DESCRIPTION="utility commands that wait for a condition."
+SHELL="bash"
+VERSION=1.0.0
+REQUIRES=stubbs
+EXTERNALS=wget
+LICENSE=
+```
