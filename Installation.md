@@ -4,7 +4,7 @@
 
 ## Installation
 
-### Using YUM and RPM
+### Using YUM and RPM (Centos/Redhat)
 
 * Install [Rerun](http://rerun.github.com/rerun) itself by obtaining the latest "rerun" RPM package link from [Rerun Downloads](https://github.com/rerun/rerun/downloads) page and executing the following command (replacing example URL):
 ```
@@ -22,7 +22,7 @@ yum -y --disablerepo '*' --enablerepo 'rerun-modules' install '*'
 ```
 
 
-### From source
+### From source (any other OS)
 
 Simply "git clone" it.
 
