@@ -47,8 +47,8 @@ Here's how you can run it:
     OK: myserver is pingable.
 
 It's easy to take this kind of script and make it
-a rerun command. As a rerun command, it will get
-built in option processing, packaging, documentation
+a rerun command. As a rerun command, it gets
+built-in option processing, packaging, documentation
 and an easy way to test it.
   
 ## The waitfor module
@@ -59,7 +59,7 @@ imagine we have a set of scripts useful
 to check and verify things. 
 For example, we often want to know:
 
-* when is a host reachable to a ping?
+* when is a host reachable via ping?
 * when does a file contain a particular text string?
 * when does a URL respond with the expected output?
 
@@ -74,7 +74,7 @@ modified to fit in the waitfor module.
 Each check looks at the state of something.
 For these kinds of checks it is sometimes required
 to wait for the thing to be reached so the ability to retry
-up to a maximum period of time is important as general parameters.
+up to a maximum number of attempts is important, too.
 These parameters can be defined as module "options" that can
 be passed to a command.
 
@@ -131,19 +131,19 @@ Stubbs writes the files relative to the `$RERUN_MODULES` directory.
 By default, $RERUN_MODULES is relative to your `rerun` executable.
 You can set this to another abitrary location if need be.
 
-It's nearly an empty module structure. To make the waitfor module useful,
-add a command.
+The initial module structure is essentially empty.
+To make the waitfor module useful, add a command.
 
-### New command
+### Add command
 
-Next, we'll create a command called "ping" that will have the job of
-using the "waitfor-ping.sh" code to check the ping status of a host.
+Let's create a command called "ping" that uses
+the "waitfor-ping.sh" code to check the ping status of a host.
 
 Use  `stubbs:add-command` to create a new command for the waitfor module.
 
     rerun stubbs:add-command --module waitfor --command ping --description "wait for ping response from host"
 
-You can see the add-command produces more output. Two files
+You can see stubbs:add-command produced more output. Two files
 to note are "script" and "ping-1-test.sh" files.
 
     Wrote command script: /Users/alexh/rerun/modules/waitfor/commands/ping/script
@@ -178,7 +178,7 @@ Nothing happens. Well that's to be expected. Stubbs
 doesn't do all the work. We've basically got an empty
 command script. 
 
-### New options
+### Add options
 
 The "waitfor:ping" command will need to take parameters to
 specify which server to reach or how long to wait between checks.
@@ -186,13 +186,16 @@ specify which server to reach or how long to wait between checks.
 * host: the server to reach
 * interval: the seconds between each check
 
+Each declared option becomes a command line flag "--$OPTION". Options
+that take an argument are specified as: "--$OPTION arg". Options
+can also declare a default value used if the user does not specify it.
+Option values become accessible to the shell script as a variable.
+
 Create a new "--host" option so users can specify which host to reach.
 
-    rerun stubbs:add-option \
-      --option host -description "the host to reach" \
+    rerun stubbs:add-option --option host -description "the host to reach" \
       --module waitfor --command ping \
-      --required false --export false \
-      --default '""'
+      --required true --export false --default '""'
 
 The "stubbs:add-option" command produces output showing
 new module files. They declare the option and assign the 
@@ -204,11 +207,9 @@ option to the command.
 
 Next, create an "--interval" option specifying how long to wait between checks.
 
-    rerun stubbs:add-option \
-      --option interval -description "seconds between checks" \
+    rerun stubbs:add-option --option interval -description "seconds between checks" \
       --module waitfor --command ping \
-      --required false --export false \
-      --default 30
+      --required false --export false --default 30
 
 The rerun listing mode will display the command usage:
 
@@ -218,6 +219,8 @@ The rerun listing mode will display the command usage:
         [ --interval <30>]: "seconds between checks"
 
 The listing shows two options have been defined for the ping command. 
+The usage output format shows that both options take an argument ("<>")
+and that the interval option has a default value ("<30>").
 
 The option values specified by the user will be
 accessible as shell variables to the command script.
@@ -243,7 +246,7 @@ For convenience, the "stubbs:edit" command opens the script in your `$EDITOR`.
 Opening the generated script file will show something similar to 
 the content below (some of the comment lines have been left out).
 
-```
+```bash
 #!/usr/bin/env bash
  
 #/ command: waitfor:ping: "wait for ping response from host"
@@ -515,8 +518,21 @@ lists any tests and provides links to see HTML
 renderings of the command script sources and test plans.
 * Per option page: Gives option synopsys, lists any commands that use the option.
 
+_Screenshots_
 
-
+<table>
+<tr>
+<td>
+<a href="module-index.png"><img src="module-index.png" alt="Module Index"/></a>
+</td>
+<td>
+<a href="command-index.png"><img src="command-index.png" alt="Command Index"/></a>
+</td>
+<td>
+<a href="script-shocco.png"><img src="script-shocco.png" alt="Script shocco"/></a>
+</td>
+</tr>
+</table>
 
 ##### README files
 
