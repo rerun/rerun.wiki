@@ -270,7 +270,7 @@ and parses the command line options.
 To create the implementation, let's use the code
 from the original script "waitfor-ping.sh". 
 
-```
+```sh
 # Command implementation
 # ----------------------
  
@@ -394,7 +394,7 @@ it causes an error if the user does not specify it.
 We'll name the function "it fails without required options"
 to express the intent of the test.
 
-```    
+```sh
 it_fails_without_required_options() {
     OUT=$(mktemp /tmp/waitfor:ping-XXXX)
     ! rerun waitfor:ping 2> $OUT
@@ -414,7 +414,7 @@ the rerun command negates the error caused by the missing option.
 Let's add a functional test. This time let's confirm localhost can
 be reached.
 
-```
+```sh
 it_reaches_localhost() {
     OUT=$(mktemp /tmp/waitfor:ping-XXXX)
     rerun waitfor:ping --host localhost > $OUT
