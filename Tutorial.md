@@ -4,29 +4,73 @@ A 15 minute tutorial describing how to use stubbs to create a new rerun module.
 
 * See the [[Installation]] guide to learn how to install rerun.
 * Read [[What is a module?]] to learn about what a module is.
+* The documentation part of the tutorial requires markdown and pygmentize.
 
+## The original script
 
+Imagine we have a utility script that continualy ping host
+until it is reached. Here's the source for our script, "waitfor-ping.sh".
+
+File listing: `waitfor-ping.sh`
+
+```
+#!/bin/bash
+HOST=$1
+INTERVAL=$2
+until ( ping -c 1 $HOST | grep -q ^64 )
+do
+   sleep $INTERVAL
+   echo Pinging $HOST...
+done
+ 
+echo "OK: $HOST is pingable."
+```
+
+It's a simple straightforward shell script.
+A command pipeline made up of `ping` and `grep`
+are used as a test executed by the `until` command.
+Command line arguments are passed to specify the host
+and the number of seconds between checks. 
+Here's how you can run it:
+
+    $ waitforping.sh myserver 30
+    OK: myserver is pingable.
+
+It's easy to take this kind of script and make it
+a rerun command. As a rerun command, it will get
+built in option processing, making it easier
+to make it interoperate with other commands.
+    
 ## The waitfor module
 
-Imagine we have a set of scripts useful 
+Besides the "waitfor-ping.sh" script,
+imagine we have a set of scripts useful 
 to check and verify things. 
-For example, we might want to know:
+For example, we often want to know:
 
 * when is a host reachable to a ping?
 * when does a file contain a particular text string?
 * when does a URL respond with the expected output?
 
-Generally, we can imagine there is a set of commands useful 
-for checking the state of something. Sometimes it's required
+A module would be a good way to organize each kind
+of check. Each check would become a command. If we have
+an existing script that does this check, it can be
+modified to fit in the rerun module.
+
+Generally, we might imagine there is a class of these kinds 
+of commands. Each command might check the state of something.
+For these kinds of checks it is sometimes required
 to wait for the thing to be reached so the ability to retry
-up to a maximum period of time are important as general options.
+up to a maximum period of time are important as general parameters.
+These parameters can be defined as module "options" that can
+be passed to a command.
 
 During the tutorial you will also learn the general
-development cycle for a module:
+development cycle for a rerun module:
 
 * Create a module.
 * Add a command and any options.
-* Edit and Test the command.
+* Edit and test the command.
 * Release a module.
 
 ### Create module
@@ -42,7 +86,7 @@ Stubbs writes the files relative to the `$RERUN_MODULES` directory.
 By default, $RERUN_MODULES is relative to your `rerun` executable.
 You can set this to another abitrary location if need be.
 
-The `tree` command shows off the minimal directory structure 
+The diagram below shows off the minimal directory structure 
 created for the new module.
 
 ```
@@ -75,7 +119,7 @@ The "script" file is what will be executed by rerun anytime
 somebody calls `rerun waitfor:ping`. The "ping-1-test.sh" 
 file contains the test plan for the waitfor:ping command.
 
-Using the `tree` command again shows the module directory structure
+The diagram below shows the module directory structure
 after adding the new "ping" command:
 
 ```
@@ -164,33 +208,35 @@ For convenience, the "stubbs:edit" command opens the script in your `$EDITOR`.
 Opening the generated script file will show something similar to 
 the content below (some of the comment lines have been left out).
 
-    #!/usr/bin/env bash
-     
-    #/ command: waitfor:ping: "wait for ping response from host"
-    #/ usage: rerun waitfor:ping [options]
-     
-    . $RERUN_MODULE_DIR/lib/functions.sh ping || { 
-      echo >&2 "Failed loading function library." ; exit 1 ; 
-    }
-     
-    trap 'rerun_die $? "*** command failed: waitfor:ping. ***"' ERR
-    set -o nounset -o pipefail
-     
-    #/ rerun-variables: RERUN, RERUN_VERSION, RERUN_MODULES, RERUN_MODULE_DIR
-    #/ option-variables: HOST INTERVAL
-     
-    rerun_options_parse "$@"
-     
-    # Command implementation
-    # ----------------------
-     
-    # - - -
-    # Put the command implementation here.
-    # - - -
-     
-    # Done. Exit with last command exit status.
-     
-    exit $?
+```
+#!/usr/bin/env bash
+ 
+#/ command: waitfor:ping: "wait for ping response from host"
+#/ usage: rerun waitfor:ping [options]
+ 
+. $RERUN_MODULE_DIR/lib/functions.sh ping || { 
+  echo >&2 "Failed loading function library." ; exit 1 ; 
+}
+ 
+trap 'rerun_die $? "*** command failed: waitfor:ping. ***"' ERR
+set -o nounset -o pipefail
+ 
+#/ rerun-variables: RERUN, RERUN_VERSION, RERUN_MODULES, RERUN_MODULE_DIR
+#/ option-variables: HOST INTERVAL
+ 
+rerun_options_parse "$@"
+ 
+# Command implementation
+# ----------------------
+ 
+# - - -
+# Put the command implementation here.
+# - - -
+ 
+# Done. Exit with last command exit status.
+ 
+exit $?
+```
 
 For the most part, you will typically focus below
 the “Command implementation” part of the file. 
@@ -203,20 +249,22 @@ To create the implementation, let's use the `until`
 control structure to continuously ping
 the host until it is reachable.
 
-    # Command implementation
-    # ----------------------
-    
-    # - - -
-    until ( ping -c 1 $HOST | grep -q ^64 )
-    do
-       sleep $INTERVAL
-       echo Pinging $HOST...
-    done
-     
-    echo "OK: $HOST is pingable."
-    # - - -
-     
-    exit $?
+```
+# Command implementation
+# ----------------------
+ 
+# - - -
+until ( ping -c 1 $HOST | grep -q ^64 )
+do
+   sleep $INTERVAL
+   echo Pinging $HOST...
+done
+ 
+echo "OK: $HOST is pingable."
+# - - -
+ 
+exit $?
+```
 
 The `HOST` and `INTERVAL` variables are declared
 by the command options: --host and --interval.
@@ -449,9 +497,12 @@ It will include any modules you specify and the invoking rerun itself.
     Wrote self extracting archive script: /Users/alexh/rerun/rerun.bin
 
 You can then execute the rerun.bin file like you would execute rerun.
+Here's a listing of the archived modules:
 
     $ ./rerun.bin
       waitfor: "utility commands that wait for a condition." - 1.0.0
+
+Running a command is just the same as running it via rerun:
 
     $ ./rerun.bin waitfor:ping --host localhost
 
@@ -462,10 +513,18 @@ in that it packages up single modules into an RPM.
 
 Here's how to create an RPM for the waitfor module:
 
-    rerun stubbs:archive --modules waitfor --format rpm
+    $ rerun stubbs:archive --modules waitfor --format rpm
+    Wrote waitfor module rpm : rerun-waitfor-1.0.0-1.noarch.rpm
 
-In case your module needs commands that come from external
-dependencies accessible as RPMs use the `EXTERNALS` property.
+In case your module needs commands that come from other modules
+use the `REQUIRES` property.
+
+If your module has dependencies on external tools
+and they are accessible as RPMs use the `EXTERNALS` property.
+
+The example below shows that this waitfor RPM module depends
+on the stubbs RPM (REQUIRES=stubbs). It also depends on the
+wget package (EXTERNALS=wget).
 
 ```
 $ cat modules/waitfor/metadata
