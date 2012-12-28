@@ -90,7 +90,7 @@ the name of the command in the module you want to execute.
 The "[options]" are any command line options the command
 supports.
 
-We'll be using the stubbs module to help create the waitfor
+We'll be using the stubbs commands to help create the waitfor
 module.
 
 ### Create module
@@ -113,6 +113,12 @@ modules/waitfor/
 |   `-- functions.sh
 `-- metadata
 ```
+
+* The `commands` directory will contain subdirectories for each command.
+* The `lib` directory contains any common code. The `functions.sh`
+file provides general functions to all the commands in the module.
+* The `metadata` file contains properties in a key=value format. This
+is where the module's name and description are stored.
 
 Stubbs writes the files relative to the `$RERUN_MODULES` directory.
 By default, $RERUN_MODULES is relative to your `rerun` executable.
