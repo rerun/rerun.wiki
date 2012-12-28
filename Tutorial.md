@@ -62,7 +62,7 @@ of checks.
 A module is a good way to organize each kind
 of check. Each check would become a command in the module. 
 If we have an existing script that does this check, it can be
-modified to fit in the rerun module.
+modified to fit in the waitfor module.
 
 Each check looks at the state of something.
 For these kinds of checks it is sometimes required
@@ -79,6 +79,20 @@ development cycle for a rerun module:
 * Edit and test the command.
 * Release a module.
 
+### Running commands
+
+Rerun has a simple syntax. 
+
+    $ rerun module:command [options]
+
+The "module" is the name of the module. The "command" is
+the name of the command in the module you want to execute.
+The "[options]" are any command line options the command
+supports.
+
+We'll be using the stubbs module to help create the waitfor
+module.
+
 ### Create module
 
 The first step is to create a new module structure.
@@ -88,9 +102,6 @@ Use `stubbs:add-module` to create the "waitfor" module.
     
 The stubbs:add-module command doesn't do to much other than
 create the direcotry structure and initial files. 
-Stubbs writes the files relative to the `$RERUN_MODULES` directory.
-By default, $RERUN_MODULES is relative to your `rerun` executable.
-You can set this to another abitrary location if need be.
 
 The diagram below shows off the minimal directory structure 
 created for the new module.
@@ -103,13 +114,17 @@ modules/waitfor/
 `-- metadata
 ```
 
+Stubbs writes the files relative to the `$RERUN_MODULES` directory.
+By default, $RERUN_MODULES is relative to your `rerun` executable.
+You can set this to another abitrary location if need be.
+
 It's nearly an empty module structure. To make the module useful,
 add a command.
 
 ### New command
 
-We want a command called "ping" that will have the job of
-checking the ping status of a host.
+Next, we'll create a command called "ping" that will have the job of
+using the "waitfor-ping.sh" code that checks the ping status of a host.
 
 Use  `stubbs:add-command` to create a new command for the waitfor module.
 
@@ -158,7 +173,7 @@ specify which server to reach or how long to wait between checks.
 * host: the server to reach
 * interval: the seconds between each check
 
-Create a new option so users can specify which host to reach.
+Create a new "--host" option so users can specify which host to reach.
 
     rerun stubbs:add-option \
       --option host -description "the host to reach" \
@@ -174,7 +189,7 @@ option to the command.
     Updated command metadata:  /Users/alexh/rerun/modules/blar/commands/ping/metadata
     Updated command script header: /Users/alexh/rerun/modules/blar/commands/ping/script
 
-Next, create an option specifying how long to wait between checks.
+Next, create an "--interval" option specifying how long to wait between checks.
 
     rerun stubbs:add-option \
       --option interval -description "seconds between checks" \
@@ -197,7 +212,8 @@ In this case, those variables will be `HOST` and `INTERVAL`.
 
 ### Edit and test the command 
 
-It's time to make the command do something. Each rerun
+It's time to make the command do something by adding
+some useful code. Each rerun
 command has a corresponding script which implements it.
 The rerun convention dictates the script location will be:
 
@@ -252,7 +268,7 @@ the module function library, sets up error handling
 and parses the command line options.
 
 To create the implementation, let's use the code
-from the original "waitfor-ping.sh. 
+from the original script "waitfor-ping.sh". 
 
 ```
 # Command implementation
@@ -337,7 +353,7 @@ roundup script for the waitfor:ping command. It's roughly divided
 into two sections. The first section defines any helper functions
 and describes the plan. The `describe` function is just for logging
 purposes. Round up tests are written as shell functions prefixed
-with "`it_`. Any command that exits non-zero inside a test function
+with "`it_`". Any command that exits non-zero inside a test function
 will cause the test to fail.
 
 Let's look at the "`it_fails_without_a_real_test`" test function.
@@ -377,31 +393,35 @@ command takes a required option, "--host". Let's be sure
 it causes an error if the user does not specify it.
 We'll name the function "it fails without required options"
 to express the intent of the test.
-    
-    it_fails_without_required_options() {
-        OUT=$(mktemp /tmp/waitfor:ping-XXXX)
-        ! rerun waitfor:ping 2> $OUT
-        grep 'missing required option: --maxtries' $OUT
-        rm $OUT
-    }
+
+```    
+it_fails_without_required_options() {
+    OUT=$(mktemp /tmp/waitfor:ping-XXXX)
+    ! rerun waitfor:ping 2> $OUT
+    grep 'missing required option: --maxtries' $OUT
+    rm $OUT
+}
+```
 
 The test implementation is simple. 
 
-* A temporary file is created to store the command output. 
-* The waitfor:ping command is executed. Adding the `!` before
+* A temporary file is created by `mktemp` to store the command output. 
+* The "rerun waitfor:ping" command is executed. Adding the `!` before
 the rerun command negates the error caused by the missing option.
-* Grep is used to check the output file for the expected string.
-* The temporary file is removed to clean up.
+* Then `grep` is used to check the output file for the expected string.
+* The temporary file is deleted by `rm` to clean up.
 
-Let's add a functional test. This time let's confirm local host can
+Let's add a functional test. This time let's confirm localhost can
 be reached.
 
-    it_reaches_localhost() {
-        OUT=$(mktemp /tmp/waitfor:ping-XXXX)
-        rerun waitfor:ping --host localhost> $OUT
-        grep 'OK: localhost is pingable.' $OUT
-        rm $OUT
-    }
+```
+it_reaches_localhost() {
+    OUT=$(mktemp /tmp/waitfor:ping-XXXX)
+    rerun waitfor:ping --host localhost > $OUT
+    grep 'OK: localhost is pingable.' $OUT
+    rm $OUT
+}
+```
 
 Again, the test implementation is straightforward and follows
 the pattern from our first test. 
