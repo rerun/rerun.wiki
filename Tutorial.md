@@ -220,7 +220,7 @@ The rerun listing mode will display the command usage:
 
 The listing shows two options have been defined for the ping command. 
 The usage output format shows that both options take an argument ("<>")
-and that the interval option has a default value ("<30>").
+and that the interval option has a default value ("< 30 >").
 
 The option values specified by the user will be
 accessible as shell variables to the command script.
@@ -356,7 +356,7 @@ test plan for the waitfor:ping command:
 
 Generally, each plan corresponds to a command in the module.
 This is just a naming convention though. You can add test plans
-and name them according to roundup's file naming convention:
+and name them according to roundup's file glob pattern:
 
     *-test.sh
     
@@ -376,7 +376,7 @@ roundup script for the waitfor:ping command:
 The test file is roughly divided
 into two sections. The first section defines any helper functions
 and describes the plan. The `describe` function is just for logging
-purposes. Round up tests are written as shell functions prefixed
+purposes. Roundup tests are written as shell functions prefixed
 with "`it_`". Any command that exits non-zero inside a test function
 will cause the test to fail.
 
@@ -544,8 +544,8 @@ documentation page.
 Here are the locations stubbs:docs looks for README.md files:
 
 * `RERUN_MODULE_DIR/README.md`: Add general usage information about the module.
-* `RERUN_MODULE_DIR/commands/$COMMAND/README.md`: Add use case examples for each command.
-* `RERUN_MODULE_DIR/options/$OPTION/README.md`: Add use case examples for each option.
+* `RERUN_MODULE_DIR/commands/*/README.md`: Add use case examples for each command.
+* `RERUN_MODULE_DIR/options/*/README.md`: Add use case examples for each option.
 
 #### Packaging
 
@@ -614,3 +614,8 @@ REQUIRES=stubbs
 EXTERNALS=wget
 LICENSE=
 ```
+
+Stubbs:archive uses the metadata to generate the appropriate
+RPM specification details to support package dependencies.
+Yum's ability to download dependencies makes it easier to maintain
+your modules and their supporting tools.
