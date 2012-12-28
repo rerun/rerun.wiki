@@ -8,7 +8,7 @@ A 15 minute tutorial describing how to use stubbs to create a new rerun module.
 
 ## The original script
 
-Imagine we have a utility script that continually pings host
+Imagine we have a utility script that continually pings a host
 until it is reached. Here is the source for our script, "waitfor-ping.sh".
 
 File listing: `waitfor-ping.sh`
@@ -33,7 +33,7 @@ Command line arguments are passed to specify the host
 and the number of seconds between checks. 
 Here's how you can run it:
 
-    $ waitforping.sh myserver 30
+    $ waitfor-ping.sh myserver 30
     OK: myserver is pingable.
 
 It's easy to take this kind of script and make it
@@ -247,9 +247,8 @@ boiler plate code that takes care of sourcing
 the module function library, sets up error handling
 and parses the command line options.
 
-To create the implementation, let's use the `until`
-control structure to continuously ping
-the host until it is reachable.
+To create the implementation, let's use the code
+from the original "waitfor-ping.sh. 
 
 ```
 # Command implementation
@@ -275,7 +274,7 @@ function reads the command input and assigns
 those variables.
 
 Give the command a try. Specify localhost since we
-know that will be pingable:
+know that will be reachable:
 
     $ rerun waitfor:ping --host localhost --interval 1
     OK: localhost is pingable.
