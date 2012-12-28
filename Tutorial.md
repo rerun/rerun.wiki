@@ -8,8 +8,8 @@ A 15 minute tutorial describing how to use stubbs to create a new rerun module.
 
 ## The original script
 
-Imagine we have a utility script that continualy ping host
-until it is reached. Here's the source for our script, "waitfor-ping.sh".
+Imagine we have a utility script that continually pings host
+until it is reached. Here is the source for our script, "waitfor-ping.sh".
 
 File listing: `waitfor-ping.sh`
 
@@ -38,11 +38,13 @@ Here's how you can run it:
 
 It's easy to take this kind of script and make it
 a rerun command. As a rerun command, it will get
-built in option processing, making it easier
-to make it interoperate with other commands.
+built in option processing, packaging, documentation
+and an easy way to test it.
+
     
 ## The waitfor module
 
+Let's stop and think about design a little bit.
 Besides the "waitfor-ping.sh" script,
 imagine we have a set of scripts useful 
 to check and verify things. 
@@ -508,10 +510,13 @@ Running a command is just the same as running it via rerun:
 
 _rpm format_
 
+If you are on a Centos/Redhat machine you can use
+stubbs:archive to generate an RPM.
 The "rpm" format works a bit differently than the "bin" format
 in that it packages up single modules into an RPM. 
 
-Here's how to create an RPM for the waitfor module:
+Here's how to create an RPM for the waitfor module 
+(assumes you are on a Centos/Redhat host):
 
     $ rerun stubbs:archive --modules waitfor --format rpm
     Wrote waitfor module rpm : rerun-waitfor-1.0.0-1.noarch.rpm
