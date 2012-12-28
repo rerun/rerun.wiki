@@ -56,16 +56,18 @@ For example, we often want to know:
 * when does a file contain a particular text string?
 * when does a URL respond with the expected output?
 
-A module would be a good way to organize each kind
-of check. Each check would become a command. If we have
-an existing script that does this check, it can be
+For this tutorial, we'll create a module called "waitfor"
+because we imagine there is a class of these kinds 
+of checks. 
+A module is a good way to organize each kind
+of check. Each check would become a command in the module. 
+If we have an existing script that does this check, it can be
 modified to fit in the rerun module.
 
-Generally, we might imagine there is a class of these kinds 
-of commands. Each command might check the state of something.
+Each check looks at the state of something.
 For these kinds of checks it is sometimes required
 to wait for the thing to be reached so the ability to retry
-up to a maximum period of time are important as general parameters.
+up to a maximum period of time is important as general parameters.
 These parameters can be defined as module "options" that can
 be passed to a command.
 
