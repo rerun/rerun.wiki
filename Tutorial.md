@@ -1,6 +1,13 @@
 A 20 minute tutorial describing how to use 
 [stubbs](https://github.com/rerun/rerun/blob/master/modules/stubbs/README.md) 
 to create a new rerun module.
+You will learn how to:
+
+* create a new rerun module
+* create commands and options
+* create tests
+* auto generate documentation
+* package the module for distribution
 
 ## Getting started
 
@@ -124,13 +131,13 @@ Stubbs writes the files relative to the `$RERUN_MODULES` directory.
 By default, $RERUN_MODULES is relative to your `rerun` executable.
 You can set this to another abitrary location if need be.
 
-It's nearly an empty module structure. To make the module useful,
+It's nearly an empty module structure. To make the waitfor module useful,
 add a command.
 
 ### New command
 
 Next, we'll create a command called "ping" that will have the job of
-using the "waitfor-ping.sh" code that checks the ping status of a host.
+using the "waitfor-ping.sh" code to check the ping status of a host.
 
 Use  `stubbs:add-command` to create a new command for the waitfor module.
 
@@ -332,8 +339,8 @@ To run a test use `stubbs:test` and specify your module.
     Tests:    1 | Passed:   0 | Failed:   1
 
 Each test run can result with either a "PASS" or "FAIL" status.
-In the example, above the boiler plate test called 
-"`it_fails_without_a_real_test`" fails intentionally. Of course,
+In the example above, the test called 
+"`it_fails_without_a_real_test`" failed. Of course,
 the test is designed to fail so you will be prompted 
 to replace it with a useful one.
 
@@ -353,9 +360,17 @@ and name them according to roundup's file naming convention:
 #### Writing tests
 
 Writing tests for your module is easy. 
-You only need to know shell scripting
-and roundup's simple conventions. Below you see the boilerplate
-roundup script for the waitfor:ping command. It's roughly divided
+You only need to know shell scripting and roundup's simple conventions. 
+
+All tests are located in a "tests" subdirectory of the module:
+
+    $RERUN_MODULES/$MODULE/tests
+    
+Below you see the boilerplate
+roundup script for the waitfor:ping command: 
+`$RERUN_MODULES/waitfor/tests/ping-1-test.sh`.
+
+The test file is roughly divided
 into two sections. The first section defines any helper functions
 and describes the plan. The `describe` function is just for logging
 purposes. Round up tests are written as shell functions prefixed
@@ -404,7 +419,7 @@ to express the intent of the test.
 it_fails_without_required_options() {
     OUT=$(mktemp /tmp/waitfor:ping-XXXX)
     ! rerun waitfor:ping 2> $OUT
-    grep 'missing required option: --maxtries' $OUT
+    grep 'missing required option: --host' $OUT
     rm $OUT
 }
 ```
@@ -473,6 +488,11 @@ modify your module. This is where documentation comes into play.
 Writing docs is tedious work and takes time to make it something
 easy to use and easy for you to keep up. To make documentation easier,
 `stubbs:docs` will generate documentation pages from your module source.
+The stubbs:docs command uses markdown and Ryan Tomayko's excellent 
+[shocco](https://github.com/rtomayko/shocco) 
+doc generator that produces documentation from your shell scripts.
+
+Here's how to generate documentation for the waitfor module:
 
     $ rerun stubbs:docs --module waitfor
     Unix manual: /Users/alexh/rerun/modules/blar/docs/blar.1
@@ -494,6 +514,9 @@ Links to pages describing commands, options, tests and function libraries.
 lists any tests and provides links to see HTML 
 renderings of the command script sources and test plans.
 * Per option page: Gives option synopsys, lists any commands that use the option.
+
+
+
 
 ##### README files
 
