@@ -1,4 +1,4 @@
-A 15 minute tutorial describing how to use 
+A 20 minute tutorial describing how to use 
 [stubbs](https://github.com/rerun/rerun/blob/master/modules/stubbs/README.md) 
 to create a new rerun module.
 
@@ -446,9 +446,9 @@ style to be sure you own your code and not the other way around!
 For any other commands you want to add to your module, 
 you follow the same cycle:
 
-* create command
-* add any options the command needs
-* edit and test your command
+* Create command.
+* Add any options the command needs.
+* Edit and test your command.
 
 ### Releasing the module
 
