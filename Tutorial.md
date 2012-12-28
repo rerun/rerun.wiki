@@ -381,7 +381,7 @@ with "`it_`". Any command that exits non-zero inside a test function
 will cause the test to fail.
 
 Let's look at the "`it_fails_without_a_real_test`" test function.
-Firstly, it's name is descriptive. Imagine if you replaced the 
+Firstly, its name is descriptive. Imagine if you replaced the 
 underscore characters with spaces. It would then read:
 "it fails without a real test". The function name should express
 the intent of the test.
