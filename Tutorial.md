@@ -1,7 +1,10 @@
-A 15 minute tutorial describing how to use stubbs to create a new rerun module.
+A 15 minute tutorial describing how to use 
+[stubbs](https://github.com/rerun/rerun/blob/master/modules/stubbs/README.md) 
+to create a new rerun module.
 
 ## Getting started
 
+* You will be running this tutorial in a bash shell on a *nix host.
 * See the [[Installation]] guide to learn how to install rerun.
 * Read [[What is a module?]] to learn about what a module is.
 * The documentation part of the tutorial requires markdown and pygmentize.
@@ -29,7 +32,7 @@ echo "OK: $HOST is pingable."
 It's a simple straightforward shell script.
 A command pipeline made up of `ping` and `grep`
 are used as a test executed by the `until` command.
-Command line arguments are passed to specify the host
+Command line arguments specify the host
 and the number of seconds between checks. 
 Here's how you can run it:
 
@@ -40,8 +43,7 @@ It's easy to take this kind of script and make it
 a rerun command. As a rerun command, it will get
 built in option processing, packaging, documentation
 and an easy way to test it.
-
-    
+  
 ## The waitfor module
 
 Let's stop and think about design a little bit.
