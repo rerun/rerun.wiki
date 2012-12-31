@@ -1,6 +1,6 @@
 A module is how rerun organizes commands. 
 Think of a module as a command library. 
-Sometimes the commands in a module interoperate.
+Sometimes commands in a module interoperate with other commands in the same module and sometimes with commands in other modules.
 Each command in a module has a corresponding shell script. 
 
 At the file level, a module is a directory 
