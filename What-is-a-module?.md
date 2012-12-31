@@ -10,9 +10,9 @@ other than lookup the command script
 from the module directory structure and pass 
 any user arguments to it.
 
-All the work is done by the module.
+All the work is done by the script in the module.
 
-### Why do we want a new module?
+### Why do we want a rerun module?
 
 Generally, you create a new module any time you want to 
 capture some process into a set of commands. Often times,
