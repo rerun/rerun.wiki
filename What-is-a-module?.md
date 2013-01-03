@@ -19,6 +19,12 @@ capture some process into a set of commands. Often times,
 each command will be the official implementation for one
 of your valuable "keeper scripts".
 
+* Makes TDD easier
+* Makes your code easier to understand
+* Keeps your implementations inside a black box
+* Easier to work with team members with varying levels of programming experience. 
+
+
 ### Whats important to releasing a module?
 
 It's good to imagine taking care of your module after you finish it.
