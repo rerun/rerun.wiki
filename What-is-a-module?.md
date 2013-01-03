@@ -19,6 +19,7 @@ capture some process into a set of commands. Often times,
 each command will be the official implementation for one
 of your valuable "keeper scripts".
 
+Other benefits:
 * Makes TDD easier
 * Makes your code easier to understand
 * Keeps your implementations inside a black box
