@@ -193,7 +193,7 @@ Option values become accessible to the shell script as a variable.
 
 Create a new "--host" option so users can specify which host to reach.
 
-    rerun stubbs:add-option --option host -description "the host to reach" \
+    rerun stubbs:add-option --option host --description "the host to reach" \
       --module waitfor --command ping \
       --required true --export false --default '""'
 
@@ -207,7 +207,7 @@ option to the command.
 
 Next, create an "--interval" option specifying how long to wait between checks.
 
-    rerun stubbs:add-option --option interval -description "seconds between checks" \
+    rerun stubbs:add-option --option interval --description "seconds between checks" \
       --module waitfor --command ping \
       --required false --export false --default 30
 
