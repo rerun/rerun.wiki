@@ -1,7 +1,7 @@
 ## System Requirements
 
 * Bash shell and a unix system environment. Rerun has been tested on Centos, Ubuntu, Mac OSX, and Solaris so far (it's even rumored to run on AIX given GNU tools). 
-* The documentation tool uses two external tools to generate an HTML manual. These need to be in the $PATH:
+* The documentation tool, stubbs:docs, uses two external tools to generate an HTML manual. These need to be in the $PATH:
    * `markdown`: [Install "discount", the C-based markdown](http://www.pell.portland.or.us/%7Eorc/Code/discount/).
    * `pygmentize`: [Install Pygments](http://pygments.org/docs/cmdline/).
 
