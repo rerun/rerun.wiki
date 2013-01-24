@@ -13,17 +13,17 @@
 
 * Install [Rerun](http://rerun.github.com/rerun) itself by obtaining the latest "rerun" RPM package link from [Rerun Downloads](http://repository-stagrlee.forge.cloudbees.com/release/rpms/rerun) page and executing the following command (replacing example URL):
 ```bash
-rpm -Uvh http://repository-stagrlee.forge.cloudbees.com/release/rpms/rerun/rerun-1.0.2-1.fc17.noarch.rpm
+$ rpm -Uvh http://repository-stagrlee.forge.cloudbees.com/release/rpms/rerun/rerun-1.0.2-1.fc17.noarch.rpm
 ```
 
 * Install the latest version of the rerun-modules Yum repo definition by obtaining the latest "rerun-modules-repo" (*not* "rerun-modules-yum-repo")  RPM package link from [Rerun Modules Downloads](https://github.com/rerun-modules/rerun-modules/downloads) and executing the following command (replacing example URL):
 ```bash
-rpm -Uvh https://github.com/downloads/rerun-modules/rerun-modules/rerun-modules-repo-1.0-21.noarch.rpm
+$ rpm -Uvh https://github.com/downloads/rerun-modules/rerun-modules/rerun-modules-repo-1.0-21.noarch.rpm
 ```
 
 * Install all the latest rerun modules:
 ```bash
-yum -y --disablerepo '*' --enablerepo 'rerun-modules' install '*'
+$ yum -y --disablerepo '*' --enablerepo 'rerun-modules' install '*'
 ```
 
 
@@ -51,9 +51,11 @@ Add rerun to your `$PATH`.
 
 Run it without arguments to see a list of installed modules.
 
-    $ rerun 
-    Available modules in "/Users/alexh/rerun/modules":
-    stubbs: "Simple rerun module builder"
+```bash
+$ rerun 
+Available modules in "/Users/alexh/rerun/modules":
+stubbs: "Simple rerun module builder"
+```
 
 Successful installation results in a module listing (stubbs module is included by default).
 
