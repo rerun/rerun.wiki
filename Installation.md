@@ -37,6 +37,7 @@ $ git clone git://github.com/rerun/rerun.git
 $ cd rerun
 ```
 After it is downloaded, invoke the `rerun -help` to see usage and version:
+
 ```text
 $ ./rerun -help
   _ __ ___ _ __ _   _ _ __
@@ -66,7 +67,7 @@ Rerun's listing feature is available through Bash command completion.
 To enable it, update your `.bash_profile` with a line like so:
 
 ```bash
-[ -r $HOME/rerun/etc/bash_completion.sh ] && source $HOME/rerun/etc/bash_completion.sh
+$ [ -r $HOME/rerun/etc/bash_completion.sh ] && source $HOME/rerun/etc/bash_completion.sh
 ```
 ## Environment
 
@@ -95,10 +96,11 @@ or it could be a "role" account used for administration tasks
 (eg. deployment procedures).
 
 Example: Single user rerun setup.
+
 ```bash
-    export PATH=$PATH:$HOME/rerun
-    export RERUN_MODULES=$HOME/rerun/modules
-    [ -t 0 ] && export RERUN_COLOR=true
+$ export PATH=$PATH:$HOME/rerun
+$ export RERUN_MODULES=$HOME/rerun/modules
+$ [ -t 0 ] && export RERUN_COLOR=true
 ```
 
 *System wide setup*
@@ -107,10 +109,11 @@ System wide setup can make sense if rerun is used to
 manage any system task. 
 
 Example: System wide rerun setup.
+
 ```bash
-    # Copy rerun to /usr/bin/rerun
-    export RERUN_MODULES=/var/rerun/modules
-    export RERUN_COLOR=false
+# Copy rerun to /usr/bin/rerun
+$ export RERUN_MODULES=/var/rerun/modules
+$ export RERUN_COLOR=false
 ```
 ## Authorization
 
