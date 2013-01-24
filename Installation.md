@@ -40,7 +40,7 @@ $ ./rerun -help
  | '__/ _ \ '__| | | | '_ \ 
  | | |  __/ |  | |_| | | | |
  |_|  \___|_|   \__,_|_| |_|
- Version: 1.0. License: Apache 2.0.
+ Version: 1.0.2 License: Apache 2.0.
 usage: rerun [-h][-v][-V] [-M <dir>] [--answer <file>] [module:[command [options]]]
 ```
 
@@ -60,7 +60,7 @@ Successful installation results in a module listing (stubbs module is included b
 Rerun's listing feature is available through Bash command completion.
 To enable it, update your `.bash_profile` with a line like so:
 
-    [ -r $HOME/rerun/bash_completion ] && source $HOME/rerun/bash_completion
+    [ -r $HOME/rerun/etc/bash_completion.sh ] && source $HOME/rerun/etc/bash_completion.sh
 
 ## Environment
 
