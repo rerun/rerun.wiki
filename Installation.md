@@ -9,18 +9,18 @@
 
 ### Using YUM and RPM (Centos/Redhat)
 
-* Install [Rerun](http://rerun.github.com/rerun) itself by obtaining the latest "rerun" RPM package link from [Rerun Downloads](https://github.com/rerun/rerun/downloads) page and executing the following command (replacing example URL):
-```
-rpm -Uvh https://github.com/downloads/rerun/rerun/rerun-1.0-124.noarch.rpm
+* Install [Rerun](http://rerun.github.com/rerun) itself by obtaining the latest "rerun" RPM package link from [Rerun Downloads](http://repository-stagrlee.forge.cloudbees.com/release/rpms/rerun) page and executing the following command (replacing example URL):
+```bash
+rpm -Uvh http://repository-stagrlee.forge.cloudbees.com/release/rpms/rerun/rerun-1.0.2-1.fc17.noarch.rpm
 ```
 
 * Install the latest version of the rerun-modules Yum repo definition by obtaining the latest "rerun-modules-repo" (*not* "rerun-modules-yum-repo")  RPM package link from [Rerun Modules Downloads](https://github.com/rerun-modules/rerun-modules/downloads) and executing the following command (replacing example URL):
-```
+```bash
 rpm -Uvh https://github.com/downloads/rerun-modules/rerun-modules/rerun-modules-repo-1.0-21.noarch.rpm
 ```
 
 * Install all the latest rerun modules:
-```
+```bash
 yum -y --disablerepo '*' --enablerepo 'rerun-modules' install '*'
 ```
 
@@ -34,7 +34,7 @@ Simply "git clone" it.
     cd rerun
 
 After it is downloaded, invoke the `rerun -help` to see usage and version:
-```
+```text
 $ ./rerun -help
   _ __ ___ _ __ _   _ _ __
  | '__/ _ \ '__| | | | '_ \ 
@@ -60,8 +60,9 @@ Successful installation results in a module listing (stubbs module is included b
 Rerun's listing feature is available through Bash command completion.
 To enable it, update your `.bash_profile` with a line like so:
 
-    [ -r $HOME/rerun/etc/bash_completion.sh ] && source $HOME/rerun/etc/bash_completion.sh
-
+```bash
+[ -r $HOME/rerun/etc/bash_completion.sh ] && source $HOME/rerun/etc/bash_completion.sh
+```
 ## Environment
 
 Update your Bash profile (e.g., .bash_profile, .bashrc) to set the following environment variables.
@@ -89,11 +90,11 @@ or it could be a "role" account used for administration tasks
 (eg. deployment procedures).
 
 Example: Single user rerun setup.
-
+```bash
     export PATH=$PATH:$HOME/rerun
     export RERUN_MODULES=$HOME/rerun/modules
     [ -t 0 ] && export RERUN_COLOR=true
-
+```
 
 *System wide setup*
 
@@ -101,11 +102,11 @@ System wide setup can make sense if rerun is used to
 manage any system task. 
 
 Example: System wide rerun setup.
-
+```bash
     # Copy rerun to /usr/bin/rerun
     export RERUN_MODULES=/var/rerun/modules
     export RERUN_COLOR=false
-
+```
 ## Authorization
 
 Rerun doesn't have its own built in access control mechanism. Users can see any module if that module's directory has executable permission. Using unix file ownership and permissions can provide a modicum of control. For example, modules might have different owner:group ownership with appropriate owner/group read and execute permissions. 
