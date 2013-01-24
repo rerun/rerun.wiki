@@ -9,6 +9,8 @@
 
 ### Using YUM and RPM (Centos/Redhat)
 
+* Note that github removed the downloads link and we are currently rehosting our RPMs and and YUM modules.  This will take a while to sort out.  Rerun 1.0.1 had a lot of work put into the RPM and the modules will need to be reworked to take advantage of these improvements.
+
 * Install [Rerun](http://rerun.github.com/rerun) itself by obtaining the latest "rerun" RPM package link from [Rerun Downloads](http://repository-stagrlee.forge.cloudbees.com/release/rpms/rerun) page and executing the following command (replacing example URL):
 ```bash
 rpm -Uvh http://repository-stagrlee.forge.cloudbees.com/release/rpms/rerun/rerun-1.0.2-1.fc17.noarch.rpm
@@ -29,10 +31,11 @@ yum -y --disablerepo '*' --enablerepo 'rerun-modules' install '*'
 
 Simply "git clone" it.
 
-    cd $HOME
-    git clone git://github.com/rerun/rerun.git
-    cd rerun
-
+```bash
+$ cd $HOME
+$ git clone git://github.com/rerun/rerun.git
+$ cd rerun
+```
 After it is downloaded, invoke the `rerun -help` to see usage and version:
 ```text
 $ ./rerun -help
