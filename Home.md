@@ -10,8 +10,7 @@ Minimalism is rerun’s goal. It will try to stay out of your way yet take care 
 
 [Project Home](http://rerun.github.com/rerun)
 
-![build status](https://secure.travis-ci.org/rerun/rerun.png)
-[travis-ci](https://travis-ci.org/rerun/rerun)
+<a href="https://travis-ci.org/rerun/rerun"><img src="https://secure.travis-ci.org/rerun/rerun.png" alt="travis status"/></a>
 
 ## Getting started
 
