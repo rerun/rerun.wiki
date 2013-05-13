@@ -11,3 +11,4 @@ Fun and odd realizations may strike you while getting to know rerun. We want to 
 * you can't do unit testing if you don't have a unit
 * rerun is addictive. yah, like crack
 * rerun and bash... it's compatible with your other tools
+* i like it because it's browse-able
