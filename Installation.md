@@ -9,23 +9,10 @@
 
 ### Using YUM and RPM (Centos/Redhat)
 
-* Note that github removed the downloads link and we are currently rehosting our RPMs and and YUM modules.  This will take a while to sort out.  Rerun 1.0.1 had a lot of work put into the RPM and the modules will need to be reworked to take advantage of these improvements.
-
-* Install [Rerun](http://rerun.github.com/rerun) itself by obtaining the latest "rerun" RPM package link from [Rerun Downloads](http://repository-stagrlee.forge.cloudbees.com/release/rpms/rerun) page and executing the following command (replacing example URL):
+* Install [rerun](http://rerun.sh) itself by obtaining the latest "rerun" RPM package link from https://bintray.com/rerun/rerun-rpm/rerun/. You can set up your node to use yum or execute the rpm command:
 ```bash
-$ rpm -Uvh http://repository-stagrlee.forge.cloudbees.com/release/rpms/rerun/rerun-1.0.2-1.fc17.noarch.rpm
+$ rpm -Uvh http://dl.bintray.com/rerun/rerun-rpm/rerun-1.1.0-1.el6.noarch.rpm
 ```
-
-* Install the latest version of the rerun-modules Yum repo definition by obtaining the latest "rerun-modules-repo" (*not* "rerun-modules-yum-repo")  RPM package link from [Rerun Modules Downloads](https://github.com/rerun-modules/rerun-modules/downloads) and executing the following command (replacing example URL):
-```bash
-$ rpm -Uvh https://github.com/downloads/rerun-modules/rerun-modules/rerun-modules-repo-1.0-21.noarch.rpm
-```
-
-* Install all the latest rerun modules:
-```bash
-$ yum -y --disablerepo '*' --enablerepo 'rerun-modules' install '*'
-```
-
 
 ### From source (any other OS)
 
