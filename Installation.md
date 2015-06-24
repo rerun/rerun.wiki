@@ -11,7 +11,7 @@
 
 * Install [rerun](http://rerun.sh) itself by obtaining the latest "rerun" RPM package link from https://bintray.com/rerun/rerun-rpm/rerun/. You can set up your node to use yum or execute the rpm command:
 ```bash
-$ rpm -Uvh http://dl.bintray.com/rerun/rerun-rpm/rerun-1.1.0-1.el6.noarch.rpm
+$ rpm -Uvh https://dl.bintray.com/rerun/rerun-rpm/rerun-1.3.4-1.el6.noarch.rpm
 ```
 
 ### From source (any other OS)
