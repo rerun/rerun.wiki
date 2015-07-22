@@ -12,3 +12,6 @@ Fun and odd realizations may strike you while getting to know rerun. We want to 
 * rerun is addictive. yah, like crack
 * rerun and bash... it's compatible with your other tools
 * i like it because it's browse-able
+* all of your bash goes into rerun
+* standard nouns and verbs you give to your customer
+
